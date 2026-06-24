@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import SiteFooter from "@/shared/components/SiteFooter";
-import SiteHeader from "@/shared/components/SiteHeader";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "PES — Power of Empowerment & Sustainability",
@@ -19,13 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <div className="site-frame">
-          <div className="site-shell">
-            <SiteHeader />
-            <main>{children}</main>
-            <SiteFooter />
-          </div>
-        </div>
+        {children}
+        <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
       </body>
     </html>
   );

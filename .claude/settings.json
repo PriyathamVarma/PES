@@ -4,7 +4,40 @@
       "Bash(git rm *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(npm install *)",
+      "Bash(mkdir -p app/\\\\\\(public\\\\\\)/focus/climate-change app/\\\\\\(public\\\\\\)/focus/education app/\\\\\\(public\\\\\\)/focus/health app/\\\\\\(public\\\\\\)/focus/sustainable-development app/\\\\\\(public\\\\\\)/focus/womens-empowerment app/\\\\\\(public\\\\\\)/projects/\\\\[slug\\\\] app/\\\\\\(public\\\\\\)/blogs/\\\\[slug\\\\] app/\\\\\\(public\\\\\\)/gallery/\\\\[slug\\\\] app/\\\\\\(auth\\\\\\)/login app/\\\\\\(auth\\\\\\)/register)",
+      "Bash(mkdir -p \"app/\\(public\\)/about\" \"app/\\(public\\)/contact\" \"app/\\(public\\)/documents\" \"app/\\(public\\)/donate\" \"app/\\(public\\)/focus\" \"app/\\(public\\)/focus/climate-change\" \"app/\\(public\\)/focus/education\" \"app/\\(public\\)/focus/health\" \"app/\\(public\\)/focus/sustainable-development\" \"app/\\(public\\)/focus/womens-empowerment\" \"app/\\(public\\)/projects/[slug]\" \"app/\\(public\\)/blogs/[slug]\" \"app/\\(public\\)/gallery/[slug]\" \"app/\\(auth\\)/login\" \"app/\\(auth\\)/register\" && echo \"done\")",
+      "Bash(mkdir -p \"app/api/auth/[...nextauth]\" \"app/api/auth/register\")",
+      "Bash(mkdir -p \"shared/components/dashboard\" \"app/dashboard/projects/new\" \"app/dashboard/projects/[id]/edit\" \"app/dashboard/blogs/new\" \"app/dashboard/blogs/[id]/edit\" \"app/dashboard/gallery/new\" \"app/dashboard/gallery/[id]\" \"app/dashboard/contacts/[id]\" \"app/dashboard/tasks/new\" \"app/dashboard/tasks/[id]\" \"app/dashboard/users/[id]\" \"app/dashboard/settings\" && echo \"done\")",
+      "Bash(mkdir -p \"app/api/projects/[id]\" && echo \"done\")",
+      "Bash(mkdir -p \"app/api/blogs/[id]\" \"app/api/gallery/[id]/photos\" \"app/api/contacts/[id]\" \"app/api/tasks/[id]\" \"app/api/users/[id]\" \"app/api/upload\" && echo \"done\")",
+      "Bash(npx tsc *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(openssl rand *)",
+      "Bash(grep -rn \"fetch\\(\\\\`/api\\\\|/api/\" /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard --include=\"*.tsx\" --include=\"*.ts\")",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/utils/supabase && mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/projects /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/blogs /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/gallery/\\\\[id\\\\]/photos /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/contacts/\\\\[id\\\\] /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/tasks/\\\\[id\\\\] /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/users/\\\\[id\\\\] /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/upload && echo \"dirs created\")",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/projects/\\\\[id\\\\])",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/blogs/\\\\[id\\\\])",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/gallery/\\\\[id\\\\])",
+      "Bash(sed -i '' 's|fetch\\(`/api/projects/|fetch\\(`/api/v1/projects/|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/projects/ProjectsClient.tsx)",
+      "Bash(sed -i '' 's|fetch\\(\"/api/projects\"|fetch\\(\"/api/v1/projects\"|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/projects/ProjectsClient.tsx)",
+      "Bash(sed -i '' 's|`/api/projects/|`/api/v1/projects/|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/projects/ProjectForm.tsx)",
+      "Bash(sed -i '' 's|\"/api/projects\"|\"/api/v1/projects\"|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/projects/ProjectForm.tsx)",
+      "Bash(sed -i '' 's|fetch\\(`/api/blogs/|fetch\\(`/api/v1/blogs/|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/blogs/BlogsClient.tsx)",
+      "Bash(\n# Delete old API routes \\(keeping /api/auth for Supabase auth later, but removing nextauth\\)\nrm -rf \"/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth/[...nextauth]\"\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth/register\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/projects\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/blogs\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/gallery\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/contacts\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/tasks\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/users\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/upload/route.ts\nrmdir /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/upload 2>/dev/null || true\n\n# Delete auth pages and lib\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/lib/auth.ts\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/types/next-auth.d.ts\n\necho \"Old files deleted\"\n)",
+      "Bash(npm uninstall *)",
+      "Bash(npx next *)"
+    ],
+    "additionalDirectories": [
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/(public)/projects",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/(public)/projects/[slug]",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/projects/[id]",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/projects",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/blogs",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/gallery/[id]",
+      "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth/[...nextauth]"
     ]
   }
 }

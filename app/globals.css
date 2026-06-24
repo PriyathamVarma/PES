@@ -126,3 +126,22 @@ button, a, input, select, textarea {
     text-wrap: balance;
   }
 }
+
+/* Dashboard form utilities */
+@layer components {
+  .label {
+    @apply block text-sm font-semibold text-stone-700 mb-1.5;
+  }
+  .field {
+    @apply w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-2.5 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100;
+  }
+  .err {
+    @apply mt-1 text-xs text-red-600;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition;
+  }
+  .btn-primary {
+    @apply bg-emerald-700 text-white shadow hover:bg-emerald-800;
+  }
+}
