@@ -20,7 +20,19 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const { id } = await params;
     const body = await req.json();
     await connectDB();
-    const contact = await ContactQueryModel.findByIdAndUpdate(id, body, { new: true });
+
+    // Separate fields to $set vs $unset (null values mean "remove the field")
+    const $set: Record<string, unknown> = {};
+    const $unset: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(body)) {
+      if (v === null) $unset[k] = "";
+      else $set[k] = v;
+    }
+    const update: Record<string, unknown> = {};
+    if (Object.keys($set).length) update.$set = $set;
+    if (Object.keys($unset).length) update.$unset = $unset;
+
+    const contact = await ContactQueryModel.findByIdAndUpdate(id, update, { new: true });
     if (!contact) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json({ contact });
   } catch {

@@ -7,7 +7,7 @@ import TaskForm from "../TaskForm";
 export default async function NewTaskPage() {
   await connectDB();
   const [volunteers, projects] = await Promise.all([
-    UserModel.find({ role: "VOLUNTEER", isActive: true }, { password: 0 }).lean(),
+    UserModel.find({ isActive: true }, { password: 0 }).lean(),
     ProjectModel.find({}, { title: 1 }).lean(),
   ]);
 
