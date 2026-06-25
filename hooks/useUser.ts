@@ -13,16 +13,11 @@ export interface UserProfile {
 
 export function useUser(): UserProfile {
   const { user, loading } = useAuth();
-
   return {
     userId: user?.id ?? null,
-    name:
-      user?.user_metadata?.full_name ??
-      user?.user_metadata?.name ??
-      user?.email?.split("@")[0] ??
-      "Admin",
+    name: user?.name ?? "Admin",
     email: user?.email ?? null,
-    role: user?.user_metadata?.role ?? "SUPER_ADMIN",
+    role: user?.role ?? "SUPER_ADMIN",
     loading,
     isAuthenticated: !!user,
   };

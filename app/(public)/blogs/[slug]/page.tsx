@@ -7,7 +7,7 @@ import Link from "next/link";
 import { getCategoryBySlug, BLOG_CATEGORIES } from "@/lib/blogCategories";
 import PageHero from "@/shared/components/PageHero";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 export async function generateMetadata({
   params,

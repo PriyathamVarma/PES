@@ -1,52 +1,30 @@
-import { createServerClient } from "@supabase/ssr";
+import { getIronSession } from "iron-session";
 import { type NextRequest, NextResponse } from "next/server";
+import { sessionOptions, type SessionData } from "@/lib/session";
 
 export async function middleware(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
+  const { pathname } = request.nextUrl;
+  const isDashboard = pathname.startsWith("/dashboard");
+  const isLogin = pathname === "/login";
+  const isRegister = pathname === "/register";
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          supabaseResponse = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
+  // iron-session can be used with NextRequest/NextResponse in middleware
+  const response = NextResponse.next();
+  const session = await getIronSession<SessionData>(request, response, sessionOptions);
 
-  // Refresh session — keeps the token alive on every request
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  const isDashboard = request.nextUrl.pathname.startsWith("/dashboard");
-  const isLogin = request.nextUrl.pathname === "/login";
-
-  // Unauthenticated user hitting the dashboard → redirect to login
-  if (!session && isDashboard) {
+  if (!session.isLoggedIn && isDashboard) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  // Authenticated user hitting the login page → send to dashboard
-  if (session && isLogin) {
+  if (session.isLoggedIn && (isLogin || isRegister)) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  return supabaseResponse;
+  return response;
 }
 
 export const config = {
   matcher: [
-    // Skip static files and image optimization
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

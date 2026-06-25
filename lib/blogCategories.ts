@@ -19,3 +19,25 @@ export function getCategoryBySlug(slug: string) {
 export function getCategoryColor(label: string): string {
   return BLOG_CATEGORIES.find((c) => c.label === label)?.color ?? "bg-stone-100 text-stone-600";
 }
+
+export function getCategorySlugByLabel(label: string): string | undefined {
+  return BLOG_CATEGORIES.find((c) => c.label === label)?.slug;
+}
+
+// Maps focus-area route slugs → blog category labels
+export const FOCUS_TO_BLOG_CATEGORY: Record<string, string> = {
+  "womens-empowerment": "Women Empowerment",
+  "education": "Education",
+  "health": "Health",
+  "climate-change": "Environment",
+  "sustainable-development": "Rural Development",
+};
+
+// Maps blog category labels → focus-area route paths (for revalidatePath)
+export const CATEGORY_TO_FOCUS_PATH: Record<string, string> = {
+  "Women Empowerment": "/focus/womens-empowerment",
+  "Education": "/focus/education",
+  "Health": "/focus/health",
+  "Environment": "/focus/climate-change",
+  "Rural Development": "/focus/sustainable-development",
+};

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Calendar, User, Search } from "lucide-react";
 import { BLOG_CATEGORIES } from "@/lib/blogCategories";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 const PAGE_SIZE = 9;
 

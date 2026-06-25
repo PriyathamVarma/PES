@@ -1,7 +1,9 @@
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
+import { getCategorySlugByLabel, CATEGORY_TO_FOCUS_PATH } from "@/lib/blogCategories";
 import { z } from "zod";
 
 const blogSchema = z.object({
@@ -58,6 +60,17 @@ export async function POST(req: NextRequest) {
       authorName: parsed.data.authorName || "Admin",
       publishedAt: parsed.data.status === "PUBLISHED" ? new Date() : undefined,
     });
+
+    if (parsed.data.status === "PUBLISHED") {
+      revalidatePath("/blogs");
+      revalidatePath("/");
+      revalidatePath(`/blogs/${blog.slug}`);
+      const catSlug = parsed.data.category ? getCategorySlugByLabel(parsed.data.category) : undefined;
+      if (catSlug) revalidatePath(`/blogs/${catSlug}`);
+      const focusPath = parsed.data.category ? CATEGORY_TO_FOCUS_PATH[parsed.data.category] : undefined;
+      if (focusPath) revalidatePath(focusPath);
+    }
+
     return NextResponse.json({ blog }, { status: 201 });
   } catch (err) {
     console.error("POST /api/v1/blogs:", err);

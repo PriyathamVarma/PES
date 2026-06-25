@@ -4,7 +4,7 @@ import FocusCard from "@/shared/components/FocusCard";
 import SectionHeader from "@/shared/components/SectionHeader";
 import StatBand from "@/shared/components/StatBand";
 import StoryCard from "@/shared/components/StoryCard";
-import { focusAreas, galleryImages, leaders, stories, values } from "@/shared/siteData";
+import { focusAreas, leaders, stories, values } from "@/shared/siteData";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import { BLOG_CATEGORIES } from "@/lib/blogCategories";
@@ -265,24 +265,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ─── Gallery ─── */}
-      <section className="section bg-stone-50">
-        <SectionHeader
-          title="Impact Gallery"
-          description="A glimpse of the people, places and partnerships that shape PES programs."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-4">
-          {galleryImages.map((image, index) => (
-            <img
-              key={image}
-              src={image}
-              alt=""
-              className={`h-72 w-full rounded-2xl object-cover shadow-sm ${index === 0 ? "md:col-span-2" : ""}`}
-            />
-          ))}
-        </div>
-      </section>
 
       {/* ─── Leadership ─── */}
       <section className="section bg-white">
