@@ -27,7 +27,9 @@
       "Bash(sed -i '' 's|fetch\\(`/api/blogs/|fetch\\(`/api/v1/blogs/|g' /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/blogs/BlogsClient.tsx)",
       "Bash(\n# Delete old API routes \\(keeping /api/auth for Supabase auth later, but removing nextauth\\)\nrm -rf \"/Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth/[...nextauth]\"\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/auth/register\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/projects\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/blogs\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/gallery\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/contacts\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/tasks\nrm -rf /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/users\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/upload/route.ts\nrmdir /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/upload 2>/dev/null || true\n\n# Delete auth pages and lib\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/lib/auth.ts\nrm -f /Users/priyatham-varma/Desktop/PES/PES-web-app/types/next-auth.d.ts\n\necho \"Old files deleted\"\n)",
       "Bash(npm uninstall *)",
-      "Bash(npx next *)"
+      "Bash(npx next *)",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/api/v1/announcements/\\\\[id\\\\])",
+      "Bash(mkdir -p /Users/priyatham-varma/Desktop/PES/PES-web-app/app/dashboard/announcements/\\\\[id\\\\]/edit)"
     ],
     "additionalDirectories": [
       "/Users/priyatham-varma/Desktop/PES/PES-web-app/app/(public)/projects",

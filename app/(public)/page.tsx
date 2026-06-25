@@ -4,9 +4,11 @@ import FocusCard from "@/shared/components/FocusCard";
 import SectionHeader from "@/shared/components/SectionHeader";
 import StatBand from "@/shared/components/StatBand";
 import StoryCard from "@/shared/components/StoryCard";
+import NotificationsMarquee from "@/shared/components/NotificationsMarquee";
 import { focusAreas, leaders, stories, values } from "@/shared/siteData";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
+import AnnouncementModel from "@/lib/models/Announcement";
 import { BLOG_CATEGORIES } from "@/lib/blogCategories";
 
 export const revalidate = 60;
@@ -14,7 +16,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   await connectDB();
 
-  const [featuredBlogs, successStories] = await Promise.all([
+  const [featuredBlogs, successStories, marqueeItems] = await Promise.all([
     BlogModel.find({ status: "PUBLISHED", featured: true })
       .sort({ publishedAt: -1 })
       .limit(3)
@@ -22,6 +24,9 @@ export default async function HomePage() {
     BlogModel.find({ status: "PUBLISHED", category: "Success Stories" })
       .sort({ publishedAt: -1 })
       .limit(3)
+      .lean(),
+    AnnouncementModel.find({ isActive: true, showInMarquee: true })
+      .sort({ order: 1, createdAt: -1 })
       .lean(),
   ]);
 
@@ -81,6 +86,36 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* ─── Notifications Marquee ─── */}
+      {marqueeItems.length > 0 && (
+        <section className="bg-stone-50 px-5 py-10 sm:px-8 lg:px-16">
+          <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1fr_300px]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">Stay Informed</p>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-stone-950 sm:text-4xl">
+                Latest Announcements
+              </h2>
+              <p className="mt-4 max-w-lg text-stone-500 leading-7">
+                Keep up with our latest job openings, tenders, events, and programme updates.
+              </p>
+              <Link
+                href="/notifications"
+                className="mt-6 inline-flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-800"
+              >
+                View all notifications <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <NotificationsMarquee
+              items={marqueeItems.map((a) => ({
+                _id: String(a._id),
+                title: a.title,
+                link: a.link,
+              }))}
+            />
+          </div>
+        </section>
+      )}
 
       {/* ─── About ─── */}
       <section className="section bg-stone-50">

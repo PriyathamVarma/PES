@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
+  Bell,
   BookOpen,
   CheckSquare,
   FolderOpen,
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/blogs", label: "Blogs", icon: BookOpen },
   { href: "/dashboard/gallery", label: "Gallery", icon: Image },
   { href: "/dashboard/contacts", label: "Contacts", icon: MessageSquare },
+  { href: "/dashboard/announcements", label: "Notifications", icon: Bell },
   { href: "/dashboard/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/dashboard/users", label: "Users", icon: Users },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },

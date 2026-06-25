@@ -127,6 +127,12 @@ button, a, input, select, textarea {
   }
 }
 
+/* Notifications marquee */
+@keyframes marquee-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
 /* Dashboard form utilities */
 @layer components {
   .label {
