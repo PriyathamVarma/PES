@@ -15,6 +15,8 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useUser } from "@/hooks/useUser";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: BarChart3 },
@@ -34,11 +36,21 @@ interface Props {
 export default function DashboardSidebar({ onClose }: Props) {
   const pathname = usePathname();
   const router = useRouter();
+  const { signOut } = useAuth();
+  const { name, email } = useUser();
 
   function isActive(href: string) {
     if (href === "/dashboard") return pathname === "/dashboard";
     return pathname.startsWith(href);
   }
+
+  async function handleSignOut() {
+    await signOut();
+    router.push("/login");
+  }
+
+  // Derive avatar letter from name
+  const avatarLetter = name.charAt(0).toUpperCase();
 
   return (
     <aside className="flex h-full w-64 flex-col bg-emerald-950 text-white">
@@ -73,30 +85,35 @@ export default function DashboardSidebar({ onClose }: Props) {
                   : "text-white/65 hover:bg-white/8 hover:text-white"
               }`}
             >
-              <Icon className="h-4.5 w-4.5 shrink-0" style={{ width: "1.125rem", height: "1.125rem" }} />
+              <Icon
+                className="shrink-0"
+                style={{ width: "1.125rem", height: "1.125rem" }}
+              />
               {item.label}
             </Link>
           );
         })}
       </nav>
 
-      {/* Footer */}
-      <div className="border-t border-white/10 px-4 py-4">
-        <div className="mb-3 flex items-start gap-3">
+      {/* Footer — user pill + sign out */}
+      <div className="border-t border-white/10 px-4 py-4 space-y-1">
+        <div className="flex items-start gap-3 px-1 py-2">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald-700 text-sm font-bold">
-            A
+            {avatarLetter}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">Admin</p>
-            <p className="truncate text-xs text-white/50">PES Dashboard</p>
+            <p className="truncate text-sm font-semibold leading-tight">{name}</p>
+            {email && (
+              <p className="truncate text-xs text-white/50">{email}</p>
+            )}
           </div>
         </div>
         <button
-          onClick={() => router.push("/")}
-          className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/8 hover:text-white"
+          onClick={handleSignOut}
+          className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/8 hover:text-red-300"
         >
           <LogOut className="h-4 w-4" />
-          Back to site
+          Sign Out
         </button>
       </div>
     </aside>

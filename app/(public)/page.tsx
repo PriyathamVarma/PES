@@ -17,7 +17,7 @@ export default async function HomePage() {
   const [featuredBlogs, successStories] = await Promise.all([
     BlogModel.find({ status: "PUBLISHED", featured: true })
       .sort({ publishedAt: -1 })
-      .limit(6)
+      .limit(3)
       .lean(),
     BlogModel.find({ status: "PUBLISHED", category: "Success Stories" })
       .sort({ publishedAt: -1 })
@@ -143,7 +143,7 @@ export default async function HomePage() {
               All Posts →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredBlogs.map((blog) => {
               const catColor =
                 BLOG_CATEGORIES.find((c) => c.label === blog.category)?.color ??
