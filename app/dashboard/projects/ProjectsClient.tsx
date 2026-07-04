@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Edit, Eye, Globe, Trash2 } from "lucide-react";
+import { Edit, Eye, Home, Trash2 } from "lucide-react";
 import StatusBadge from "@/shared/components/dashboard/StatusBadge";
 import ConfirmDialog from "@/shared/components/dashboard/ConfirmDialog";
 import EmptyState from "@/shared/components/dashboard/EmptyState";
@@ -19,6 +19,7 @@ interface Project {
   category?: string;
   status: string;
   published: boolean;
+  displayOnHomepage: boolean;
   featuredImage?: string;
   createdAt: string;
 }
@@ -71,6 +72,23 @@ export default function ProjectsClient({ projects: initial, role }: Props) {
       );
       toast.success(!published ? "Project published" : "Project unpublished");
       router.refresh();
+    } catch {
+      toast.error("Failed to update project");
+    }
+  }
+
+  async function toggleHomepage(id: string, current: boolean) {
+    try {
+      const res = await fetch(`/api/v1/projects/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ displayOnHomepage: !current }),
+      });
+      if (!res.ok) throw new Error();
+      setProjects((prev) =>
+        prev.map((p) => (p._id === id ? { ...p, displayOnHomepage: !current } : p))
+      );
+      toast.success(!current ? "Added to homepage" : "Removed from homepage");
     } catch {
       toast.error("Failed to update project");
     }
@@ -136,6 +154,7 @@ export default function ProjectsClient({ projects: initial, role }: Props) {
                   <th className="px-4 py-3.5">Category</th>
                   <th className="px-4 py-3.5">Status</th>
                   <th className="px-4 py-3.5">Published</th>
+                  <th className="px-4 py-3.5">Homepage</th>
                   <th className="px-4 py-3.5">Actions</th>
                 </tr>
               </thead>
@@ -168,6 +187,26 @@ export default function ProjectsClient({ projects: initial, role }: Props) {
                       {!can(role, "projects.publish") && (
                         <span className={p.published ? "text-xs font-semibold text-emerald-600" : "text-xs text-stone-400"}>
                           {p.published ? "Live" : "Hidden"}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-4 py-4">
+                      {can(role, "projects.publish") ? (
+                        <button
+                          onClick={() => toggleHomepage(p._id, p.displayOnHomepage)}
+                          title={p.displayOnHomepage ? "Remove from homepage" : "Add to homepage"}
+                          className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                            p.displayOnHomepage
+                              ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                              : "bg-stone-100 text-stone-400 hover:bg-stone-200"
+                          }`}
+                        >
+                          <Home className="h-3.5 w-3.5" />
+                          {p.displayOnHomepage ? "Yes" : "No"}
+                        </button>
+                      ) : (
+                        <span className={p.displayOnHomepage ? "text-xs font-semibold text-emerald-600" : "text-xs text-stone-400"}>
+                          {p.displayOnHomepage ? "Yes" : "No"}
                         </span>
                       )}
                     </td>

@@ -18,28 +18,39 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useUser } from "@/hooks/useUser";
+import { type UserRole } from "@/lib/rbac";
 
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Overview", icon: BarChart3 },
-  { href: "/dashboard/projects", label: "Projects", icon: FolderOpen },
-  { href: "/dashboard/blogs", label: "Blogs", icon: BookOpen },
-  { href: "/dashboard/gallery", label: "Gallery", icon: Image },
-  { href: "/dashboard/contacts", label: "Contacts", icon: MessageSquare },
-  { href: "/dashboard/announcements", label: "Notifications", icon: Bell },
-  { href: "/dashboard/tasks", label: "Tasks", icon: CheckSquare },
-  { href: "/dashboard/users", label: "Users", icon: Users },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+interface NavItem {
+  href: string;
+  label: string;
+  icon: React.ElementType;
+  roles: UserRole[];
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { href: "/dashboard",               label: "Overview",       icon: BarChart3,     roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
+  { href: "/dashboard/projects",      label: "Projects",       icon: FolderOpen,    roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/blogs",         label: "Blogs",          icon: BookOpen,      roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/gallery",       label: "Gallery",        icon: Image,         roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/contacts",      label: "Contacts",       icon: MessageSquare, roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/announcements", label: "Notifications",  icon: Bell,          roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/tasks",         label: "Tasks",          icon: CheckSquare,   roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
+  { href: "/dashboard/users",         label: "Users",          icon: Users,         roles: ["SUPER_ADMIN"] },
+  { href: "/dashboard/settings",      label: "Settings",       icon: Settings,      roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
 ];
 
 interface Props {
+  role: UserRole;
   onClose?: () => void;
 }
 
-export default function DashboardSidebar({ onClose }: Props) {
+export default function DashboardSidebar({ role, onClose }: Props) {
   const pathname = usePathname();
-  const router = useRouter();
+  const router   = useRouter();
   const { signOut } = useAuth();
   const { name, email } = useUser();
+
+  const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(role));
 
   function isActive(href: string) {
     if (href === "/dashboard") return pathname === "/dashboard";
@@ -51,7 +62,6 @@ export default function DashboardSidebar({ onClose }: Props) {
     router.push("/login");
   }
 
-  // Derive avatar letter from name
   const avatarLetter = name.charAt(0).toUpperCase();
 
   return (
@@ -73,8 +83,8 @@ export default function DashboardSidebar({ onClose }: Props) {
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
+        {visibleItems.map((item) => {
+          const Icon   = item.icon;
           const active = isActive(item.href);
           return (
             <Link
@@ -87,10 +97,7 @@ export default function DashboardSidebar({ onClose }: Props) {
                   : "text-white/65 hover:bg-white/8 hover:text-white"
               }`}
             >
-              <Icon
-                className="shrink-0"
-                style={{ width: "1.125rem", height: "1.125rem" }}
-              />
+              <Icon className="shrink-0" style={{ width: "1.125rem", height: "1.125rem" }} />
               {item.label}
             </Link>
           );
@@ -105,9 +112,7 @@ export default function DashboardSidebar({ onClose }: Props) {
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold leading-tight">{name}</p>
-            {email && (
-              <p className="truncate text-xs text-white/50">{email}</p>
-            )}
+            {email && <p className="truncate text-xs text-white/50">{email}</p>}
           </div>
         </div>
         <button

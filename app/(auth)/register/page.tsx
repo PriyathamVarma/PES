@@ -53,7 +53,7 @@ export default function RegisterPage() {
     <div className="w-full max-w-sm">
       <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-8 shadow-2xl">
         <h1 className="text-2xl font-black text-white mb-1">Create Account</h1>
-        <p className="text-sm text-white/60 mb-7">Set up your PES admin access</p>
+        <p className="text-sm text-white/60 mb-7">Join the PES volunteer team</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

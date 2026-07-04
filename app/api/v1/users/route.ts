@@ -1,9 +1,12 @@
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
+import { requireApiAuth } from "@/lib/apiAuth";
 import UserModel from "@/lib/models/User";
 
 export async function GET(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);

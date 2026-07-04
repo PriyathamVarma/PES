@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import ProjectModel from "@/lib/models/Project";
+import { requireApiAuth } from "@/lib/apiAuth";
 import { z } from "zod";
 
 const projectSchema = z.object({
@@ -16,12 +17,15 @@ const projectSchema = z.object({
   location: z.string().optional(),
   category: z.string().optional(),
   status: z.enum(["DRAFT", "ACTIVE", "COMPLETED", "ARCHIVED"]).optional(),
-  published: z.boolean().optional(),
+  published:         z.boolean().optional(),
+  displayOnHomepage: z.boolean().optional(),
   seoTitle: z.string().optional(),
   seoDesc: z.string().optional(),
 });
 
 export async function GET(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);
@@ -46,6 +50,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const parsed = projectSchema.safeParse(body);

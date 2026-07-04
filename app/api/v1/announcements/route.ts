@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import AnnouncementModel from "@/lib/models/Announcement";
+import { requireApiAuth } from "@/lib/apiAuth";
 import { z } from "zod";
 
 const schema = z.object({
@@ -14,6 +15,8 @@ const schema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);
@@ -35,6 +38,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const parsed = schema.safeParse(body);

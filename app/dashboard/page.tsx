@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import ProjectModel from "@/lib/models/Project";
 import BlogModel from "@/lib/models/Blog";
@@ -9,13 +10,71 @@ import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
 import StatsCard from "@/shared/components/dashboard/StatsCard";
 import StatusBadge from "@/shared/components/dashboard/StatusBadge";
 import {
-  BookOpen, CheckSquare, FolderOpen, Image, MessageSquare, Users, Activity, Clock,
+  BookOpen, CheckSquare, FolderOpen, Image, MessageSquare,
+  Users, Activity, Clock, CalendarCheck,
 } from "lucide-react";
 import Link from "next/link";
 
 export default async function DashboardHomePage() {
+  const session = await requireAuth();
+  const isVolunteer = session.role === "VOLUNTEER";
+
   await connectDB();
 
+  if (isVolunteer) {
+    // ── Volunteer view: only their assigned tasks ─────────────────────────
+    const [myTasks, myPending, myCompleted] = await Promise.all([
+      TaskModel.find({ assignedToId: session.userId }).sort({ createdAt: -1 }).limit(10).lean(),
+      TaskModel.countDocuments({ assignedToId: session.userId, status: { $in: ["PENDING", "IN_PROGRESS"] } }),
+      TaskModel.countDocuments({ assignedToId: session.userId, status: "COMPLETED" }),
+    ]);
+
+    return (
+      <div>
+        <DashboardTopBar title="My Dashboard" breadcrumbs={[{ label: "Dashboard" }]} />
+        <div className="p-5 sm:p-7">
+          <p className="mb-6 text-stone-500">
+            Welcome back, <span className="font-semibold text-stone-900">{session.name}</span>.
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-8">
+            <StatsCard label="Pending Tasks"   value={myPending}   icon={Clock}         color="bg-amber-50 text-amber-700" />
+            <StatsCard label="Completed Tasks" value={myCompleted} icon={CalendarCheck}  color="bg-emerald-50 text-emerald-700" />
+            <StatsCard label="Total Assigned"  value={myTasks.length + myCompleted} icon={CheckSquare} color="bg-blue-50 text-blue-700" />
+          </div>
+
+          <div className="rounded-2xl border border-stone-100 bg-white p-5 shadow-sm">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="font-bold text-stone-800">My Tasks</h3>
+              <Link href="/dashboard/tasks" className="text-xs font-semibold text-emerald-700 hover:underline">
+                View all
+              </Link>
+            </div>
+            {myTasks.length === 0 ? (
+              <p className="text-sm text-stone-400">No tasks assigned yet.</p>
+            ) : (
+              <ul className="space-y-3">
+                {myTasks.map((t) => (
+                  <li key={String(t._id)} className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-stone-800">{t.title}</p>
+                      {t.dueDate && (
+                        <p className="text-xs text-stone-400">
+                          Due {new Date(t.dueDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                        </p>
+                      )}
+                    </div>
+                    <StatusBadge status={t.status} size="sm" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Admin / Super Admin view ─────────────────────────────────────────────
   const [
     totalProjects, activeProjects, totalBlogs, totalAlbums,
     totalContacts, openContacts, completedTasks, pendingTasks, totalUsers,
@@ -36,15 +95,15 @@ export default async function DashboardHomePage() {
   ]);
 
   const stats = [
-    { label: "Total Projects", value: totalProjects, icon: FolderOpen, color: "bg-emerald-50 text-emerald-700" },
-    { label: "Active Projects", value: activeProjects, icon: Activity, color: "bg-blue-50 text-blue-700" },
-    { label: "Blog Posts", value: totalBlogs, icon: BookOpen, color: "bg-violet-50 text-violet-700" },
-    { label: "Gallery Albums", value: totalAlbums, icon: Image, color: "bg-orange-50 text-orange-700" },
-    { label: "Contact Queries", value: totalContacts, icon: MessageSquare, color: "bg-rose-50 text-rose-700" },
-    { label: "Open Queries", value: openContacts, icon: Clock, color: "bg-amber-50 text-amber-700" },
-    { label: "Completed Tasks", value: completedTasks, icon: CheckSquare, color: "bg-teal-50 text-teal-700" },
-    { label: "Total Users", value: totalUsers, icon: Users, color: "bg-indigo-50 text-indigo-700" },
-    { label: "Pending Tasks", value: pendingTasks, icon: Clock, color: "bg-stone-50 text-stone-600" },
+    { label: "Total Projects",   value: totalProjects,   icon: FolderOpen,    color: "bg-emerald-50 text-emerald-700" },
+    { label: "Active Projects",  value: activeProjects,  icon: Activity,      color: "bg-blue-50 text-blue-700" },
+    { label: "Blog Posts",       value: totalBlogs,      icon: BookOpen,      color: "bg-violet-50 text-violet-700" },
+    { label: "Gallery Albums",   value: totalAlbums,     icon: Image,         color: "bg-orange-50 text-orange-700" },
+    { label: "Contact Queries",  value: totalContacts,   icon: MessageSquare, color: "bg-rose-50 text-rose-700" },
+    { label: "Open Queries",     value: openContacts,    icon: Clock,         color: "bg-amber-50 text-amber-700" },
+    { label: "Completed Tasks",  value: completedTasks,  icon: CheckSquare,   color: "bg-teal-50 text-teal-700" },
+    { label: "Total Users",      value: totalUsers,      icon: Users,         color: "bg-indigo-50 text-indigo-700" },
+    { label: "Pending Tasks",    value: pendingTasks,    icon: Clock,         color: "bg-stone-50 text-stone-600" },
   ];
 
   return (

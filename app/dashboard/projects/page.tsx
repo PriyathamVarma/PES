@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import ProjectModel from "@/lib/models/Project";
 import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
@@ -6,6 +7,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 
 export default async function ProjectsPage() {
+  await requireAuth(["SUPER_ADMIN", "ADMIN"]);
   await connectDB();
   const projects = await ProjectModel.find().sort({ createdAt: -1 }).lean();
   const serialized = projects.map((p) => ({

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
+import { requireApiAuth } from "@/lib/apiAuth";
 import { getCategorySlugByLabel, CATEGORY_TO_FOCUS_PATH } from "@/lib/blogCategories";
 import { z } from "zod";
 
@@ -23,6 +24,8 @@ const blogSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);
@@ -46,6 +49,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const parsed = blogSchema.safeParse(body);

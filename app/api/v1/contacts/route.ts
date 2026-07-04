@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import ContactQueryModel from "@/lib/models/ContactQuery";
+import { requireApiAuth, requireAnyAuth } from "@/lib/apiAuth";
 import { z } from "zod";
 
 const createSchema = z.object({
@@ -10,6 +11,8 @@ const createSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);

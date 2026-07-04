@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import GalleryAlbumModel from "@/lib/models/GalleryAlbum";
 import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
@@ -6,6 +7,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 
 export default async function GalleryPage() {
+  await requireAuth(["SUPER_ADMIN", "ADMIN"]);
   await connectDB();
   const albums = await GalleryAlbumModel.find().sort({ createdAt: -1 }).lean();
   const serialized = albums.map((a) => ({

@@ -15,6 +15,7 @@ export interface IProject extends Document {
   category?: string;
   status: ProjectStatus;
   published: boolean;
+  displayOnHomepage: boolean;
   seoTitle?: string;
   seoDesc?: string;
   createdAt: Date;
@@ -38,7 +39,8 @@ const ProjectSchema = new Schema<IProject>(
       enum: ["DRAFT", "ACTIVE", "COMPLETED", "ARCHIVED"],
       default: "DRAFT",
     },
-    published: { type: Boolean, default: false },
+    published:          { type: Boolean, default: false },
+    displayOnHomepage:  { type: Boolean, default: false },
     seoTitle: { type: String },
     seoDesc: { type: String },
   },

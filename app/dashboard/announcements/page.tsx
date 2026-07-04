@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import AnnouncementModel from "@/lib/models/Announcement";
 import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
@@ -5,6 +6,7 @@ import Link from "next/link";
 import AnnouncementsClient from "./AnnouncementsClient";
 
 export default async function AnnouncementsPage() {
+  await requireAuth(["SUPER_ADMIN", "ADMIN"]);
   await connectDB();
   const items = await AnnouncementModel.find().sort({ order: 1, createdAt: -1 }).lean();
 

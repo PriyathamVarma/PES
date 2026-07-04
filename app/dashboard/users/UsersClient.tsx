@@ -89,7 +89,6 @@ export default function UsersClient({ users: initial, role }: Props) {
                         >
                           <option value="VOLUNTEER">Volunteer</option>
                           <option value="ADMIN">Admin</option>
-                          {role === "SUPER_ADMIN" && <option value="SUPER_ADMIN">Super Admin</option>}
                         </select>
                       ) : (
                         <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${ROLE_COLORS[u.role]}`}>

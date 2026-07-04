@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import ContactQueryModel from "@/lib/models/ContactQuery";
 import UserModel from "@/lib/models/User";
@@ -5,6 +6,7 @@ import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
 import ContactsClient from "./ContactsClient";
 
 export default async function ContactsPage() {
+  await requireAuth(["SUPER_ADMIN", "ADMIN"]);
   await connectDB();
   const [contacts, users] = await Promise.all([
     ContactQueryModel.find().sort({ createdAt: -1 }).lean(),

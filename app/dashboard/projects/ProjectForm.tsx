@@ -18,7 +18,8 @@ const schema = z.object({
   status: z.enum(["DRAFT", "ACTIVE", "COMPLETED", "ARCHIVED"]),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
-  published: z.boolean(),
+  published:         z.boolean(),
+  displayOnHomepage: z.boolean(),
   seoTitle: z.string().optional(),
   seoDesc: z.string().optional(),
 });
@@ -38,6 +39,7 @@ interface Props {
     startDate?: string;
     endDate?: string;
     published: boolean;
+    displayOnHomepage: boolean;
     featuredImage?: string;
     galleryImages?: string[];
     seoTitle?: string;
@@ -70,7 +72,8 @@ export default function ProjectForm({ project }: Props) {
       status: (project?.status as FormData["status"]) || "DRAFT",
       startDate: project?.startDate ? project.startDate.split("T")[0] : "",
       endDate: project?.endDate ? project.endDate.split("T")[0] : "",
-      published: project?.published || false,
+      published:         project?.published         || false,
+      displayOnHomepage: project?.displayOnHomepage || false,
       seoTitle: project?.seoTitle || "",
       seoDesc: project?.seoDesc || "",
     },
@@ -178,11 +181,22 @@ export default function ProjectForm({ project }: Props) {
               <option value="ARCHIVED">Archived</option>
             </select>
           </div>
-          <div className="flex items-center gap-3 pt-6">
+          <div className="flex flex-col gap-4 pt-4 sm:col-span-2">
             <label className="relative inline-flex cursor-pointer items-center gap-3">
               <input type="checkbox" {...register("published")} className="sr-only peer" />
               <div className="relative h-6 w-11 rounded-full bg-stone-200 peer-checked:bg-emerald-600 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
-              <span className="text-sm font-semibold text-stone-700">Publish to website</span>
+              <div>
+                <span className="text-sm font-semibold text-stone-700">Publish to website</span>
+                <p className="text-xs text-stone-400">Makes the project visible at /projects/[slug]</p>
+              </div>
+            </label>
+            <label className="relative inline-flex cursor-pointer items-center gap-3">
+              <input type="checkbox" {...register("displayOnHomepage")} className="sr-only peer" />
+              <div className="relative h-6 w-11 rounded-full bg-stone-200 peer-checked:bg-emerald-600 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
+              <div>
+                <span className="text-sm font-semibold text-stone-700">Display on Homepage</span>
+                <p className="text-xs text-stone-400">Features this project in the homepage projects section</p>
+              </div>
             </label>
           </div>
         </div>

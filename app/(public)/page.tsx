@@ -8,6 +8,7 @@ import NotificationsMarquee from "@/shared/components/NotificationsMarquee";
 import { focusAreas, leaders, stories, values } from "@/shared/siteData";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
+import ProjectModel from "@/lib/models/Project";
 import AnnouncementModel from "@/lib/models/Announcement";
 import { BLOG_CATEGORIES } from "@/lib/blogCategories";
 
@@ -16,7 +17,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   await connectDB();
 
-  const [featuredBlogs, successStories, marqueeItems] = await Promise.all([
+  const [featuredBlogs, successStories, marqueeItems, homepageProjects] = await Promise.all([
     BlogModel.find({ status: "PUBLISHED", featured: true })
       .sort({ publishedAt: -1 })
       .limit(3)
@@ -27,6 +28,10 @@ export default async function HomePage() {
       .lean(),
     AnnouncementModel.find({ isActive: true, showInMarquee: true })
       .sort({ order: 1, createdAt: -1 })
+      .lean(),
+    ProjectModel.find({ published: true, displayOnHomepage: true })
+      .sort({ createdAt: -1 })
+      .limit(6)
       .lean(),
   ]);
 
@@ -148,6 +153,60 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ─── Featured Projects (from DB) ─── */}
+      {homepageProjects.length > 0 && (
+        <section className="section bg-white">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              align="left"
+              eyebrow="Our Work"
+              title="Featured Projects"
+              description="Initiatives making a measurable difference in communities across India."
+            />
+            <Link href="/projects" className="shrink-0 font-bold text-emerald-700">
+              All Projects →
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {homepageProjects.map((project) => (
+              <Link
+                key={String(project._id)}
+                href={`/projects/${project.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm hover:shadow-lg transition"
+              >
+                {project.featuredImage ? (
+                  <div className="h-44 overflow-hidden">
+                    <img
+                      src={project.featuredImage}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                    />
+                  </div>
+                ) : (
+                  <div className="h-44 bg-emerald-50 flex items-center justify-center">
+                    <span className="text-4xl opacity-25">🌱</span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  {project.category && (
+                    <span className="mb-2 inline-block self-start rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                      {project.category}
+                    </span>
+                  )}
+                  <h3 className="font-bold text-stone-900 group-hover:text-emerald-700 transition line-clamp-2">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-stone-500 line-clamp-2 flex-1">{project.shortDesc}</p>
+                  {project.location && (
+                    <p className="mt-3 text-xs text-stone-400">{project.location}</p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ─── Static Stories of Change ─── */}
       <section id="stories" className="section bg-white">

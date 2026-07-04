@@ -2,8 +2,11 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin, STORAGE_BUCKET } from "@/lib/supabase";
 import { v4 as uuidv4 } from "uuid";
+import { requireApiAuth } from "@/lib/apiAuth";
 
 export async function POST(req: NextRequest) {
+  const auth = await requireApiAuth(["SUPER_ADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;

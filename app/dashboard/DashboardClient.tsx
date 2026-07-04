@@ -2,6 +2,7 @@
 
 import { useState, createContext, useContext } from "react";
 import DashboardSidebar from "@/shared/components/dashboard/DashboardSidebar";
+import { type UserRole } from "@/lib/rbac";
 
 export const SidebarContext = createContext<{ openSidebar: () => void }>({
   openSidebar: () => {},
@@ -11,14 +12,19 @@ export function useSidebar() {
   return useContext(SidebarContext);
 }
 
-export default function DashboardClient({ children }: { children: React.ReactNode }) {
+interface Props {
+  children: React.ReactNode;
+  role: UserRole;
+}
+
+export default function DashboardClient({ children, role }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="flex h-screen overflow-hidden bg-stone-50">
       {/* Desktop sidebar */}
       <div className="hidden lg:block">
-        <DashboardSidebar />
+        <DashboardSidebar role={role} />
       </div>
 
       {/* Mobile sidebar overlay */}
@@ -29,12 +35,12 @@ export default function DashboardClient({ children }: { children: React.ReactNod
             onClick={() => setSidebarOpen(false)}
           />
           <div className="absolute left-0 top-0 h-full">
-            <DashboardSidebar onClose={() => setSidebarOpen(false)} />
+            <DashboardSidebar role={role} onClose={() => setSidebarOpen(false)} />
           </div>
         </div>
       )}
 
-      {/* Main content area */}
+      {/* Main content */}
       <div className="flex flex-1 flex-col overflow-hidden">
         <div className="flex-1 overflow-y-auto">
           <SidebarContext.Provider value={{ openSidebar: () => setSidebarOpen(true) }}>

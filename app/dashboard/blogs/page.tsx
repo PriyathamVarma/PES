@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/serverAuth";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import DashboardTopBar from "@/shared/components/dashboard/DashboardTopBar";
@@ -6,6 +7,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 
 export default async function BlogsPage() {
+  await requireAuth(["SUPER_ADMIN", "ADMIN"]);
   await connectDB();
   const blogs = await BlogModel.find().sort({ createdAt: -1 }).lean();
   const serialized = blogs.map((b) => ({

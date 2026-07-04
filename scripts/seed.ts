@@ -1,8 +1,10 @@
 /**
- * Seed script — creates the initial Super Admin user.
- * Run: npx tsx scripts/seed.ts
+ * Seed script — ensures the Super Admin account exists.
+ * Run: npm run seed
  *
- * Set MONGODB_URI in .env.local before running.
+ * Super Admin credentials:
+ *   Email:    admin@gmail.com
+ *   Password: test@1234
  */
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
@@ -19,6 +21,10 @@ if (!MONGODB_URI) {
   process.exit(1);
 }
 
+const SUPER_ADMIN_EMAIL = "admin@gmail.com";
+const SUPER_ADMIN_PASSWORD = "test@1234";
+const SUPER_ADMIN_NAME = "PES Super Admin";
+
 const UserSchema = new mongoose.Schema({
   name: String,
   email: { type: String, unique: true },
@@ -34,24 +40,28 @@ async function seed() {
   await mongoose.connect(MONGODB_URI!);
   console.log("✅  Connected to MongoDB");
 
-  const email = "admin@pes.org.in";
-  const existing = await User.findOne({ email });
+  const existing = await User.findOne({ email: SUPER_ADMIN_EMAIL });
 
   if (existing) {
-    console.log(`ℹ️   Super Admin already exists: ${email}`);
+    // Ensure the existing account has SUPER_ADMIN role and is active
+    if (existing.role !== "SUPER_ADMIN" || !existing.isActive) {
+      await User.findByIdAndUpdate(existing._id, { role: "SUPER_ADMIN", isActive: true });
+      console.log(`✅  Super Admin account updated: ${SUPER_ADMIN_EMAIL}`);
+    } else {
+      console.log(`ℹ️   Super Admin already exists: ${SUPER_ADMIN_EMAIL}`);
+    }
   } else {
-    const password = await bcrypt.hash("Admin@123456", 12);
+    const hashed = await bcrypt.hash(SUPER_ADMIN_PASSWORD, 12);
     await User.create({
-      name: "PES Super Admin",
-      email,
-      password,
+      name: SUPER_ADMIN_NAME,
+      email: SUPER_ADMIN_EMAIL,
+      password: hashed,
       role: "SUPER_ADMIN",
       isActive: true,
     });
     console.log("✅  Super Admin created!");
-    console.log(`   Email:    ${email}`);
-    console.log(`   Password: Admin@123456`);
-    console.log("   ⚠️  Change this password after first login.");
+    console.log(`   Email:    ${SUPER_ADMIN_EMAIL}`);
+    console.log(`   Password: ${SUPER_ADMIN_PASSWORD}`);
   }
 
   await mongoose.disconnect();
