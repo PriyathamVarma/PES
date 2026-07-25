@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Twitter, Instagram, Youtube, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
 const aboutLinks = [
@@ -66,13 +67,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-white" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M12 2C7 2 3 7 3 12c0 3 1.5 5.5 3.5 7.5M12 2c5 0 9 5 9 10 0 3-1.5 5.5-3.5 7.5M12 2v20M6.5 19.5C8 17 10 15 12 14c2 1 4 3 5.5 5.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              <span className="text-lg font-bold text-white">PES</span>
+            <div className="mb-4">
+              <Image
+                src="/images/Logo%202.png"
+                alt="Prakriti Environment Society"
+                width={192}
+                height={76}
+                className="h-16 w-auto object-contain"
+                style={{ filter: "drop-shadow(0 1px 3px rgba(255,255,255,0.55)) drop-shadow(0 0 8px rgba(255,255,255,0.2))" }}
+              />
             </div>
             <p className="text-white/65 text-xs leading-relaxed mb-4">
               Power of Empowerment & Sustainability — a not-for-profit committed to building an equitable, inclusive and sustainable society.

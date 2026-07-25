@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 
@@ -49,13 +50,15 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-            <div className="w-9 h-9 bg-primary rounded-full flex items-center justify-center">
-              <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-white" stroke="currentColor" strokeWidth="1.5">
-                <path d="M12 2C7 2 3 7 3 12c0 3 1.5 5.5 3.5 7.5M12 2c5 0 9 5 9 10 0 3-1.5 5.5-3.5 7.5M12 2v20M6.5 19.5C8 17 10 15 12 14c2 1 4 3 5.5 5.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <span className="text-xl font-bold text-primary tracking-tight">PES</span>
+          <Link href="/" className="flex items-center flex-shrink-0">
+            <Image
+              src="/images/Logo%202.png"
+              alt="Prakriti Environment Society"
+              width={160}
+              height={64}
+              priority
+              className="h-12 w-auto object-contain lg:h-14"
+            />
           </Link>
 
           {/* Desktop nav */}

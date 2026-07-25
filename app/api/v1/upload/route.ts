@@ -31,6 +31,11 @@ export async function POST(req: NextRequest) {
       .upload(fileName, buffer, { contentType: file.type, upsert: false });
 
     if (error) {
+      if (error.message.includes("Bucket not found") || error.message.includes("bucket") || error.message.includes("not found")) {
+        return NextResponse.json({
+          error: `Storage bucket "${STORAGE_BUCKET}" not found. Create a public bucket named "${STORAGE_BUCKET}" in Supabase Dashboard → Storage → New Bucket.`,
+        }, { status: 503 });
+      }
       if (error.message.includes("not have permission") || error.message.includes("Unauthorized")) {
         return NextResponse.json({
           error: "Storage not configured. Add SUPABASE_SERVICE_ROLE_KEY to .env.local (Supabase Dashboard → Settings → API → service_role).",

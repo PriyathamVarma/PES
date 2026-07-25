@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { FormEvent } from "react";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Sprout, Twitter } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 
 export default function SiteFooter() {
   const submit = (event: FormEvent) => {
@@ -13,14 +14,15 @@ export default function SiteFooter() {
     <footer className="bg-[#04381f] text-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
-          <div className="mb-5 flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-white/12">
-              <Sprout className="h-6 w-6" />
-            </span>
-            <span>
-              <span className="block text-3xl font-black">PES</span>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-white/65">Power of Empowerment</span>
-            </span>
+          <div className="mb-5">
+            <Image
+              src="/images/Logo%202.png"
+              alt="Prakriti Environment Society"
+              width={200}
+              height={80}
+              className="h-20 w-auto object-contain"
+              style={{ filter: "drop-shadow(0 1px 3px rgba(255,255,255,0.55)) drop-shadow(0 0 8px rgba(255,255,255,0.2))" }}
+            />
           </div>
           <p className="max-w-sm text-sm leading-7 text-white/70">
             A not-for-profit organization committed to equitable, inclusive and sustainable development across India.

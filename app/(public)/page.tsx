@@ -1,11 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Play, Calendar } from "lucide-react";
 import FocusCard from "@/shared/components/FocusCard";
 import SectionHeader from "@/shared/components/SectionHeader";
 import StatBand from "@/shared/components/StatBand";
-import StoryCard from "@/shared/components/StoryCard";
 import NotificationsMarquee from "@/shared/components/NotificationsMarquee";
-import { focusAreas, leaders, stories, values } from "@/shared/siteData";
+import { focusAreas, leaders, values } from "@/shared/siteData";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import ProjectModel from "@/lib/models/Project";
@@ -89,6 +89,43 @@ export default async function HomePage() {
           {focusAreas.map((area) => (
             <FocusCard key={area.slug} area={area} />
           ))}
+        </div>
+      </section>
+
+      {/* ─── CSR Programmes ─── */}
+      <section className="bg-stone-100 px-5 py-10 sm:px-8 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-stone-500">Our CSR Programmes</p>
+          <p className="mt-1 text-center text-sm text-stone-400">Corporate Social Responsibility partnerships for sustainable development</p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-12">
+            <Link href="/contact" className="group flex flex-col items-center gap-3 transition hover:-translate-y-1">
+              <div className="overflow-hidden rounded-2xl shadow-md transition group-hover:shadow-lg">
+                <Image
+                  src="/images/CSR%20Logo%201.png"
+                  alt="PES CSR Programme — Synergy Driven Partnerships for Sustainable Development"
+                  width={260}
+                  height={260}
+                  className="h-44 w-44 object-contain sm:h-52 sm:w-52"
+                />
+              </div>
+            </Link>
+            <Link href="/contact" className="group flex flex-col items-center gap-3 transition hover:-translate-y-1">
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md transition group-hover:shadow-lg">
+                <Image
+                  src="/images/CSR%20Logo%202.png"
+                  alt="PES CSR Programme — Synergy Driven Partnerships for Sustainable Development"
+                  width={260}
+                  height={260}
+                  className="h-44 w-44 object-contain sm:h-52 sm:w-52"
+                />
+              </div>
+            </Link>
+          </div>
+          <div className="mt-6 text-center">
+            <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800">
+              Partner with us for CSR <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -207,21 +244,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ─── Static Stories of Change ─── */}
-      <section id="stories" className="section bg-white">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <SectionHeader align="left" title="Stories of Change" description="Real people. Real impact. Real transformation." />
-          <Link href="/focus" className="font-bold text-emerald-700">
-            View All Stories →
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {stories.map((story) => (
-            <StoryCard key={story.title} {...story} />
-          ))}
-        </div>
-      </section>
 
       {/* ─── Featured Blog Posts (from DB) ─── */}
       {featuredBlogs.length > 0 && (

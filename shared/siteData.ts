@@ -50,8 +50,9 @@ export const focusAreas = [
     soft: "#f4eff9",
     href: "/focus/womens-empowerment",
     icon: HandHeart,
+    logo: "/images/WE%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "education",
@@ -63,8 +64,9 @@ export const focusAreas = [
     soft: "#fff5e8",
     href: "/focus/education",
     icon: GraduationCap,
+    logo: "/images/EEE%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "health",
@@ -76,8 +78,9 @@ export const focusAreas = [
     soft: "#edfafa",
     href: "/focus/health",
     icon: HeartPulse,
+    logo: "/images/NEHS%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "climate-change",
@@ -89,8 +92,9 @@ export const focusAreas = [
     soft: "#eff8ec",
     href: "/focus/climate-change",
     icon: TreePine,
+    logo: "/images/CCC%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "sustainable-development",
@@ -102,8 +106,9 @@ export const focusAreas = [
     soft: "#edf6fb",
     href: "/focus/sustainable-development",
     icon: Globe2,
+    logo: "/images/SD%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1400&q=80",
   },
 ];
 

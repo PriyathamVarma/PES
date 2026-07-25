@@ -7,7 +7,7 @@ const supabaseKey =
 
 export const supabaseAdmin = createClient(supabaseUrl, supabaseKey);
 
-export const STORAGE_BUCKET = "PES";
+export const STORAGE_BUCKET = "projects";
 
 export function getPublicUrl(path: string): string {
   const { data } = supabaseAdmin.storage.from(STORAGE_BUCKET).getPublicUrl(path);
