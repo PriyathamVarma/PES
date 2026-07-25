@@ -21,7 +21,7 @@ export default function SiteFooter() {
               width={200}
               height={80}
               className="h-20 w-auto object-contain"
-              style={{ filter: "drop-shadow(0 1px 3px rgba(255,255,255,0.55)) drop-shadow(0 0 8px rgba(255,255,255,0.2))" }}
+              style={{ filter: "drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255,255,255,0.9)) drop-shadow(0 0 8px rgba(255,255,255,0.6))" }}
             />
           </div>
           <p className="max-w-sm text-sm leading-7 text-white/70">

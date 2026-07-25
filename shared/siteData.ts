@@ -26,6 +26,7 @@ export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Our Focus", href: "/focus" },
   { label: "Impact", href: "/#impact" },
+  { label: "Partners", href: "/partners" },
   { label: "Resources", href: "/documents" },
   { label: "Notifications", href: "/notifications" },
   { label: "Get Involved", href: "/donate" },

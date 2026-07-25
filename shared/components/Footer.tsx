@@ -15,7 +15,7 @@ const workLinks = [
   { label: "Focus Areas", href: "/focus" },
   { label: "Projects", href: "/#stories" },
   { label: "Impact", href: "/#impact" },
-  { label: "Partners", href: "/#partners" },
+  { label: "Partners", href: "/partners" },
 ];
 
 const resourceLinks = [
@@ -74,7 +74,7 @@ export default function Footer() {
                 width={192}
                 height={76}
                 className="h-16 w-auto object-contain"
-                style={{ filter: "drop-shadow(0 1px 3px rgba(255,255,255,0.55)) drop-shadow(0 0 8px rgba(255,255,255,0.2))" }}
+                style={{ filter: "drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255,255,255,0.9)) drop-shadow(0 0 8px rgba(255,255,255,0.6))" }}
               />
             </div>
             <p className="text-white/65 text-xs leading-relaxed mb-4">

@@ -9,9 +9,10 @@ interface Props {
   onChange: (url: string) => void;
   label?: string;
   folder?: string;
+  contain?: boolean;
 }
 
-export default function ImageUpload({ value, onChange, label = "Upload Image", folder = "general" }: Props) {
+export default function ImageUpload({ value, onChange, label = "Upload Image", folder = "general", contain = false }: Props) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -45,7 +46,7 @@ export default function ImageUpload({ value, onChange, label = "Upload Image", f
       {label && <p className="mb-1.5 text-sm font-semibold text-stone-700">{label}</p>}
       {value ? (
         <div className="relative h-44 w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
-          <Image src={value} alt="Uploaded" fill className="object-cover" unoptimized />
+          <Image src={value} alt="Uploaded" fill className={contain ? "object-contain p-3" : "object-cover"} unoptimized />
           <button
             type="button"
             onClick={() => onChange("")}

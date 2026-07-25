@@ -37,6 +37,14 @@ const PERMISSIONS: Record<string, UserRole[]> = {
   "users.view":             ["SUPER_ADMIN"],
   "users.manage":           ["SUPER_ADMIN"],
   "users.manage_admins":    ["SUPER_ADMIN"],
+  // Donations
+  "donations.view":         ["SUPER_ADMIN", "ADMIN"],
+  "donations.manage":       ["SUPER_ADMIN", "ADMIN"],
+  "donations.delete":       ["SUPER_ADMIN"],
+  // Partners
+  "partners.view":          ["SUPER_ADMIN", "ADMIN"],
+  "partners.manage":        ["SUPER_ADMIN", "ADMIN"],
+  "partners.delete":        ["SUPER_ADMIN"],
   // Settings
   "settings.view":          ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"],
   // Uploads
@@ -52,6 +60,8 @@ export const ROUTE_ACCESS: Record<string, UserRole[]> = {
   "/dashboard/gallery":       ["SUPER_ADMIN", "ADMIN"],
   "/dashboard/contacts":      ["SUPER_ADMIN", "ADMIN"],
   "/dashboard/announcements": ["SUPER_ADMIN", "ADMIN"],
+  "/dashboard/partners":      ["SUPER_ADMIN", "ADMIN"],
+  "/dashboard/donations":     ["SUPER_ADMIN", "ADMIN"],
   "/dashboard/users":         ["SUPER_ADMIN"],
   "/dashboard/tasks":         ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"],
   "/dashboard/settings":      ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"],
