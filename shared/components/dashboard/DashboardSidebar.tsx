@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import NextImage from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
@@ -11,10 +12,10 @@ import {
   HandCoins,
   Handshake,
   Image,
+  Video,
   LogOut,
   MessageSquare,
   Settings,
-  Sprout,
   Users,
   X,
 } from "lucide-react";
@@ -37,7 +38,8 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/contacts",      label: "Contacts",       icon: MessageSquare, roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/announcements", label: "Notifications",  icon: Bell,          roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/donations",     label: "Donations",      icon: HandCoins,     roles: ["SUPER_ADMIN", "ADMIN"] },
-  { href: "/dashboard/partners",      label: "Partners",       icon: Handshake,     roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/partners",          label: "Partners",       icon: Handshake, roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/volunteer-stories", label: "Vol. Stories",   icon: Video,     roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/tasks",         label: "Tasks",          icon: CheckSquare,   roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
   { href: "/dashboard/users",         label: "Users",          icon: Users,         roles: ["SUPER_ADMIN"] },
   { href: "/dashboard/settings",      label: "Settings",       icon: Settings,      roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
@@ -72,11 +74,16 @@ export default function DashboardSidebar({ role, onClose }: Props) {
     <aside className="flex h-full w-64 flex-col bg-emerald-950 text-white">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15">
-            <Sprout className="h-5 w-5" />
-          </span>
-          <span className="text-xl font-black tracking-wide">PES</span>
+        <Link href="/">
+          <NextImage
+            src="/images/Logo%202.png"
+            alt="Prakriti Environment Society"
+            width={140}
+            height={56}
+            className="h-10 w-auto object-contain"
+            style={{ filter: "drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255,255,255,0.9)) drop-shadow(0 0 8px rgba(255,255,255,0.6))" }}
+            priority
+          />
         </Link>
         {onClose && (
           <button onClick={onClose} className="rounded-lg p-1 text-white/60 hover:bg-white/10">

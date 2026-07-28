@@ -10,14 +10,16 @@ import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import ProjectModel from "@/lib/models/Project";
 import AnnouncementModel from "@/lib/models/Announcement";
+import VolunteerStoryModel from "@/lib/models/VolunteerStory";
 import { BLOG_CATEGORIES } from "@/lib/blogCategories";
+import VolunteerStoriesSection, { type VolunteerStoryData } from "@/shared/components/VolunteerStoriesSection";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
   await connectDB();
 
-  const [featuredBlogs, successStories, marqueeItems, homepageProjects] = await Promise.all([
+  const [featuredBlogs, successStories, marqueeItems, homepageProjects, volunteerStoriesRaw] = await Promise.all([
     BlogModel.find({ status: "PUBLISHED", featured: true })
       .sort({ publishedAt: -1 })
       .limit(3)
@@ -33,7 +35,18 @@ export default async function HomePage() {
       .sort({ createdAt: -1 })
       .limit(6)
       .lean(),
+    VolunteerStoryModel.find({ isActive: true })
+      .sort({ displayOrder: 1, createdAt: -1 })
+      .lean(),
   ]);
+
+  const volunteerStories: VolunteerStoryData[] = volunteerStoriesRaw.map((s) => ({
+    _id:           String(s._id),
+    volunteerName: s.volunteerName,
+    role:          s.role,
+    videoId:       s.videoId,
+    description:   s.description,
+  }));
 
   return (
     <>
@@ -381,6 +394,9 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ─── Volunteer Stories (from DB) ─── */}
+      <VolunteerStoriesSection stories={volunteerStories} />
 
       {/* ─── Leadership ─── */}
       <section className="section bg-white">
