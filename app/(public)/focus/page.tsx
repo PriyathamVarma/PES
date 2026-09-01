@@ -8,8 +8,8 @@ export default function FocusPage() {
   return (
     <>
       <PageHero
-        title="Our Focus Areas"
-        description="We work across key domains that create a ripple effect of positive change in communities and the environment."
+        title="Creating change where it matters most."
+        description="PES works with communities to address the social, economic and environmental challenges that shape their lives. Our work spans five interconnected areas, each contributing to a more equitable, resilient and sustainable society"
         image="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1600&q=80"
         color="#195d2b"
       />

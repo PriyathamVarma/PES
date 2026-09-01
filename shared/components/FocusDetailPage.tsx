@@ -52,17 +52,21 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
 
       {/* Our Approach */}
       <section className="section">
-        <SectionHeader title="Our Approach" />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {detail.approach.map(({ label, icon: Icon }) => (
-            <div key={label} className="text-center">
+        <SectionHeader title="Our Approach" description={detail.approachIntro} />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {detail.approach.map(({ label, description, icon: Icon }) => (
+            <div
+              key={label}
+              className="rounded-2xl border border-stone-100 p-6 shadow-sm"
+            >
               <div
-                className="mx-auto grid h-16 w-16 place-items-center rounded-2xl"
+                className="grid h-14 w-14 place-items-center rounded-2xl"
                 style={{ backgroundColor: detail.soft, color: detail.color }}
               >
-                <Icon className="h-8 w-8" />
+                <Icon className="h-7 w-7" />
               </div>
               <p className="mt-4 font-bold text-stone-900">{label}</p>
+              <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
             </div>
           ))}
         </div>
@@ -97,14 +101,14 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <SectionHeader
               title="From Our Blog"
-              description={`Latest articles and updates on ${detail.title}`}
+              description={`Latest articles and updates on ${detail.shortTitle}`}
               align="left"
             />
             <Link
               href={`/blogs?category=${encodeURIComponent(blogCategory)}`}
               className="shrink-0 text-sm font-bold text-emerald-700"
             >
-              All {detail.title} Posts →
+              All {detail.shortTitle} Posts →
             </Link>
           </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -188,8 +192,9 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
       <section className="bg-stone-50 px-5 py-14 sm:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <h2 className="font-serif text-3xl font-bold text-stone-950">How You Can Help</h2>
-            <p className="mt-4 max-w-md leading-7 text-stone-600">{detail.help}</p>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">How You Can Help</p>
+            <h2 className="font-serif text-3xl font-bold text-stone-950">{detail.help.heading}</h2>
+            <p className="mt-4 max-w-md leading-7 text-stone-600">{detail.help.text}</p>
             <Link
               href="/donate"
               className="btn mt-7 inline-flex text-white"

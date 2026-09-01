@@ -61,13 +61,13 @@ export default async function HomePage() {
         <div className="relative grid min-h-[620px] items-center px-5 py-20 sm:px-8 lg:px-16">
           <div className="max-w-2xl text-white">
             <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-white/75">
-              Power of Empowerment & Sustainability
+              Sustainability through Empowerment
             </p>
             <h1 className="font-serif text-5xl font-bold leading-[1.04] drop-shadow-sm sm:text-6xl lg:text-7xl">
-              Empowering People. Building Sustainable Futures.
+              Creating Change. Sustaining Progress
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-white/86">
-              We work with communities to enable lasting change through empowerment, education, health and sustainability.
+              PES works with communities and partners to turn development challenges into practical, sustainable solutions
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/focus" className="btn btn-primary">
@@ -96,7 +96,7 @@ export default async function HomePage() {
       <section className="section bg-white">
         <SectionHeader
           title="Our Focus Areas"
-          description="Explore the key areas where we create meaningful and sustainable impact."
+          description="Our work responds to the interconnected challenges communities face. From empowering women and enabling education to strengthening health, protecting our environment and advancing sustainable development, PES works across five focus areas to create meaningful and lasting change."
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {focusAreas.map((area) => (
@@ -185,9 +185,9 @@ export default async function HomePage() {
           <div>
             <SectionHeader
               align="left"
-              eyebrow="About PES"
-              title="People-centred development for resilient communities"
-              description="PES is a not-for-profit organization working at the intersection of inclusion, livelihood, climate resilience and public welfare. Our interventions are designed for long-term community ownership."
+              eyebrow="About Us"
+              title="Development that begins with people."
+              description="For over two decades, PES has worked with communities to address real-world challenges across education, livelihoods, health, women's empowerment and environmental sustainability. We bring people, resources and partnerships together to create practical solutions, build local capability and enable lasting change"
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {values.slice(0, 4).map(({ label, icon: Icon }) => (

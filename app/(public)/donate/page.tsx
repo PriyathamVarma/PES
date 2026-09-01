@@ -21,10 +21,10 @@ export default function DonatePage() {
             className="absolute inset-0 h-full w-full object-cover opacity-25"
           />
           <div className="relative">
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-emerald-300">Support Our Mission</p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">Make a Difference Today</h1>
+            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-emerald-300">Get Involved</p>
+            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">Be part of the change.</h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">
-              Your contribution helps us empower communities, protect the environment and create a better future across India.
+              Lasting development is built through people who care, contribute and collaborate. Whether you are an individual, organisation, institution or community, there are many ways to work with PES.
             </p>
           </div>
         </div>

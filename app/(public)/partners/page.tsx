@@ -53,10 +53,10 @@ export default async function PartnersPage() {
           <div className="max-w-2xl text-white">
             <p className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-white/80">Collaboration</p>
             <h1 className="font-serif text-4xl font-bold leading-tight drop-shadow-sm sm:text-5xl lg:text-6xl">
-              Our Associations &amp; Collaborations
+              Partnerships for meaningful change
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/90">
-              Working together with organisations who share our commitment to equitable, inclusive and sustainable development.
+              Working together to turn shared purpose into action and lasting impact
             </p>
           </div>
         </div>
@@ -72,10 +72,10 @@ export default async function PartnersPage() {
           {/* Page title block */}
           <div className="mb-14 text-center">
             <h2 className="font-serif text-3xl font-bold text-stone-900 sm:text-4xl">
-              Our Partners &amp; Associations
+              Our Partner &amp; Association
             </h2>
-            <p className="mt-2 text-sm text-stone-400">
-              Click on any logo to visit their website
+            <p className="mt-2 max-w-2xl mx-auto text-sm text-stone-500">
+              PES collaborates with government, corporates, institutions and development partners to design and implement solutions that respond to real community needs
             </p>
             <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-emerald-600" />
           </div>

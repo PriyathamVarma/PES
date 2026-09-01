@@ -24,10 +24,13 @@ export default function AboutPage() {
             <SectionHeader
               align="left"
               title="Our Story"
-              description="PES was founded to bridge inequities, nurture sustainable systems and help communities take charge of their own futures. For over two decades, our programs have blended grassroots participation with evidence-based planning."
+              description="PES began with a simple belief: lasting change happens when communities are empowered to shape their own future. Over the years, Prakriti Environment Society has grown into a development organisation working across communities to address challenges in education, livelihoods, health, women's empowerment, natural resource management and environmental sustainability."
             />
             <p className="mt-5 leading-8 text-stone-600">
-              Our interventions are people-centric, measurable and built with local partners so that the impact remains long after a program cycle ends.
+              Our journey has been shaped by listening to communities, understanding their realities and building practical solutions with them — often in partnership with government, corporates, institutions and other development organisations. From individual interventions to large-scale development programmes, PES continues to bring together people, partnerships and resources to create change that lasts.
+            </p>
+            <p className="mt-5 leading-8 text-stone-600">
+              Our work is not about doing things for communities. It is about working with them to build the capacity, opportunities and systems they need to move forward.
             </p>
             <Link href="/focus" className="btn btn-primary mt-8">Read More</Link>
           </div>
@@ -39,11 +42,11 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div className="rounded-2xl border border-emerald-100 bg-white p-9 text-center shadow-sm">
             <h3 className="font-serif text-2xl font-bold text-stone-950">Our Mission</h3>
-            <p className="mt-4 leading-8 text-stone-600">To empower individuals and communities by providing opportunities for education, health, livelihoods and sustainable living.</p>
+            <p className="mt-4 leading-8 text-stone-600">To enhance the quality of human life by developing scalable, replicable and sustainable solutions for education, livelihoods, welfare, empowerment and ecological preservation — in partnership with communities, government and industry.</p>
           </div>
           <div className="rounded-2xl border border-emerald-100 bg-white p-9 text-center shadow-sm">
             <h3 className="font-serif text-2xl font-bold text-stone-950">Our Vision</h3>
-            <p className="mt-4 leading-8 text-stone-600">A world where every person lives with dignity, equality and opportunity to reach their full potential.</p>
+            <p className="mt-4 leading-8 text-stone-600">To build a just, inclusive and sustainable society where communities are empowered, opportunities are accessible, and people can live with dignity and purpose.</p>
           </div>
         </div>
       </section>
@@ -51,12 +54,13 @@ export default function AboutPage() {
       <section className="section bg-white">
         <SectionHeader title="Our Core Values" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {values.map(({ label, icon: Icon }) => (
+          {values.map(({ label, description, icon: Icon }) => (
             <div key={label} className="text-center">
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                 <Icon className="h-8 w-8" />
               </div>
               <p className="mt-4 font-serif text-lg font-bold text-stone-950">{label}</p>
+              <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
             </div>
           ))}
         </div>
@@ -69,11 +73,18 @@ export default function AboutPage() {
             From local programs to multi-district interventions, PES continues to expand the circle of impact.
           </p>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-8 md:grid-cols-5">
-          {["1998", "2005", "2012", "2018", "2024+"].map((year) => (
-            <div key={year} className="text-center">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { year: "1997", caption: "PES is established" },
+            { year: "2000", caption: "Major expansion / first significant programme" },
+            { year: "[Year]", caption: "Major government/CSR partnership" },
+            { year: "[Year]", caption: "Major cluster/livelihood initiative" },
+            { year: "[Year]", caption: "Expansion into new development areas" },
+            { year: "Today", caption: "A multi-sector development organisation working across communities and with diverse partners" },
+          ].map(({ year, caption }) => (
+            <div key={year + caption} className="text-center">
               <p className="font-serif text-3xl font-bold">{year}</p>
-              <p className="mt-2 text-sm text-white/70">Milestone in community development</p>
+              <p className="mt-2 text-sm text-white/70">{caption}</p>
             </div>
           ))}
         </div>
