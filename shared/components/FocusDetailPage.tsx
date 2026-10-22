@@ -1,9 +1,9 @@
+import { websiteAlbums } from "@/shared/websitePictures";
 import Link from "next/link";
 import { Calendar } from "lucide-react";
-import { focusDetails, stories } from "@/shared/siteData";
+import { focusDetails } from "@/shared/siteData";
 import PageHero from "@/shared/components/PageHero";
 import SectionHeader from "@/shared/components/SectionHeader";
-import StoryCard from "@/shared/components/StoryCard";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import { FOCUS_TO_BLOG_CATEGORY, getCategoryColor } from "@/lib/blogCategories";
@@ -12,6 +12,7 @@ type FocusSlug = keyof typeof focusDetails;
 
 export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
   const detail = focusDetails[slug];
+  const programmeAlbums = websiteAlbums.filter(album => album.focus === slug);
 
   // Fetch related blog posts for this focus area
   const blogCategory = FOCUS_TO_BLOG_CATEGORY[slug as string];
@@ -38,6 +39,12 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
         }))
       );
   }
+
+  await connectDB();
+  const successStories = await BlogModel.find({ category: "Success Stories", status: "PUBLISHED" })
+    .sort({ publishedAt: -1 })
+    .limit(3)
+    .lean();
 
   return (
     <>
@@ -68,6 +75,21 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
               <p className="mt-4 font-bold text-stone-900">{label}</p>
               <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section pt-0">
+        <SectionHeader title="Our Programmes in Pictures" description="Explore photographs from our work and communities." />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {programmeAlbums.map(album => (
+            <Link key={album.slug} href={`/gallery/${album.slug}`} className="group overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm hover:shadow-lg transition">
+              <img src={album.coverImage} alt={album.name} loading="lazy" className="h-56 w-full object-cover" />
+              <div className="p-5">
+                <h3 className="font-bold text-stone-900">{album.name}</h3>
+                <p className="mt-2 text-sm text-emerald-700">View {album.photos.length} photos →</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -168,25 +190,32 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
         </section>
       )}
 
-      {/* Success Stories */}
-      <section className="section pt-0">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <SectionHeader title="Success Stories" align="left" />
-          <Link href="/#stories" className="text-sm font-bold text-emerald-700">
-            View All Stories →
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {detail.stories.map((title, index) => (
-            <StoryCard
-              key={title}
-              title={title}
-              image={stories[index]?.image || stories[0].image}
-              href="/#stories"
-            />
-          ))}
-        </div>
-      </section>
+      {/* Success stories are managed and published through the backend. */}
+      {successStories.length > 0 && (
+        <section className="section pt-0">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <SectionHeader title="Success Stories" align="left" />
+            <Link href="/blogs/success-stories" className="text-sm font-bold text-emerald-700">
+              View All Stories →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {successStories.map(story => (
+              <Link key={String(story._id)} href={`/blogs/${story.slug}`} className="group overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                {story.coverImage && (
+                  <div className="aspect-[16/9] overflow-hidden">
+                    <img src={story.coverImage} alt={story.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  </div>
+                )}
+                <div className="p-5">
+                  <h3 className="font-serif text-xl font-bold leading-snug text-stone-950">{story.title}</h3>
+                  {story.excerpt && <p className="mt-2 text-sm text-stone-500 line-clamp-3">{story.excerpt}</p>}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* How You Can Help */}
       <section className="bg-stone-50 px-5 py-14 sm:px-8">

@@ -1,3 +1,4 @@
+import { websiteAlbums } from "@/shared/websitePictures";
 import { connectDB } from "@/lib/mongodb";
 import GalleryAlbumModel from "@/lib/models/GalleryAlbum";
 import { notFound } from "next/navigation";
@@ -6,17 +7,23 @@ import type { Metadata } from "next";
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  await connectDB();
   const { slug } = await params;
-  const album = await GalleryAlbumModel.findOne({ slug, published: true }).lean();
+  const localAlbum = websiteAlbums.find(album => album.slug === slug);
+  const album = localAlbum || await (async () => {
+    await connectDB();
+    return GalleryAlbumModel.findOne({ slug, published: true }).lean();
+  })();
   if (!album) return { title: "Album Not Found" };
   return { title: album.name, description: album.description };
 }
 
 export default async function GalleryAlbumPage({ params }: { params: Promise<{ slug: string }> }) {
-  await connectDB();
   const { slug } = await params;
-  const album = await GalleryAlbumModel.findOne({ slug, published: true }).lean();
+  const localAlbum = websiteAlbums.find(album => album.slug === slug);
+  const album = localAlbum || await (async () => {
+    await connectDB();
+    return GalleryAlbumModel.findOne({ slug, published: true }).lean();
+  })();
   if (!album) notFound();
 
   const sortedPhotos = [...album.photos].sort((a, b) => a.order - b.order);
@@ -48,7 +55,7 @@ export default async function GalleryAlbumPage({ params }: { params: Promise<{ s
             <div className="columns-1 gap-4 sm:columns-2 md:columns-3">
               {sortedPhotos.map((photo) => (
                 <div key={String(photo._id)} className="mb-4 break-inside-avoid overflow-hidden rounded-2xl">
-                  <img src={photo.url} alt={photo.caption || album.name} className="w-full object-cover" />
+                  <img src={photo.url} alt={photo.caption || album.name} loading="lazy" className="w-full object-cover" />
                   {photo.caption && (
                     <p className="px-3 py-2 text-xs text-stone-500 bg-stone-50 rounded-b-2xl">{photo.caption}</p>
                   )}

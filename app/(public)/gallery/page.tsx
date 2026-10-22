@@ -1,3 +1,4 @@
+import { websiteAlbums } from "@/shared/websitePictures";
 import { connectDB } from "@/lib/mongodb";
 import GalleryAlbumModel from "@/lib/models/GalleryAlbum";
 import PageHero from "@/shared/components/PageHero";
@@ -8,14 +9,15 @@ export const revalidate = 60;
 
 export default async function GalleryListPage() {
   await connectDB();
-  const albums = await GalleryAlbumModel.find({ published: true }).sort({ createdAt: -1 }).lean();
+  const managedAlbums = await GalleryAlbumModel.find({ published: true }).sort({ createdAt: -1 }).lean();
+  const albums = [...websiteAlbums, ...managedAlbums.filter(album => !websiteAlbums.some(local => local.slug === album.slug))];
 
   return (
     <>
       <PageHero
         title="Photo Gallery"
         description="Glimpses of our work, communities, and impact from across the regions we serve."
-        image="https://images.unsplash.com/photo-1469571486292-b53601010376?auto=format&fit=crop&w=1600&q=80"
+        image={websiteAlbums[0].coverImage}
         color="#064224"
       />
       <section className="section bg-white">

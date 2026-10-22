@@ -1,3 +1,4 @@
+import { focusPhotos, websiteAlbums } from "@/shared/websitePictures";
 import {
   BookOpen,
   BriefcaseBusiness,
@@ -52,7 +53,7 @@ export const focusAreas = [
     icon: HandHeart,
     logo: "/images/WE%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["womens-empowerment"],
   },
   {
     slug: "education",
@@ -66,7 +67,7 @@ export const focusAreas = [
     icon: GraduationCap,
     logo: "/images/EEE%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["education"],
   },
   {
     slug: "health",
@@ -80,7 +81,7 @@ export const focusAreas = [
     icon: HeartPulse,
     logo: "/images/NEHS%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["health"],
   },
   {
     slug: "climate-change",
@@ -94,7 +95,7 @@ export const focusAreas = [
     icon: TreePine,
     logo: "/images/CCC%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["climate-change"],
   },
   {
     slug: "sustainable-development",
@@ -108,40 +109,36 @@ export const focusAreas = [
     icon: Globe2,
     logo: "/images/SD%20Logo.png",
     image:
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["sustainable-development"],
   },
 ];
+
 
 export const stories = [
   {
     title: "Empowering Rural Women Through Livelihoods",
     category: "Women Empowerment",
     image:
-      "https://images.unsplash.com/photo-1602524816188-82dc13d2ef79?auto=format&fit=crop&w=900&q=80",
+      focusPhotos["womens-empowerment"],
     href: "/focus/womens-empowerment",
   },
   {
     title: "Creating Bright Futures Through Education",
     category: "Education",
     image:
-      "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80",
+      focusPhotos["education"],
     href: "/focus/education",
   },
   {
     title: "Healthy Communities, Stronger Tomorrow",
     category: "Health",
     image:
-      "https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=900&q=80",
+      focusPhotos["health"],
     href: "/focus/health",
   },
 ];
 
-export const galleryImages = [
-  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1469571486292-b53601010376?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=900&q=80",
-];
+export const galleryImages = websiteAlbums.slice(0, 4).map(album => album.coverImage);
 
 export const values = [
   {
@@ -213,7 +210,7 @@ export const focusDetails = {
     color: "#67308f",
     soft: "#f4eff9",
     heroImage:
-      "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["womens-empowerment"],
     approachIntro:
       "We begin by understanding the realities women face — and work with them to build pathways to greater security, capability and self-reliance. Our approach combines:",
     approach: [
@@ -254,7 +251,6 @@ export const focusDetails = {
       { value: "250+", label: "Livelihood Programs" },
       { value: "25+", label: "Districts Reached" },
     ],
-    stories: ["From Homemaker to Entrepreneur", "Building Leaders in Rural India", "Financial Freedom Through SHGs"],
     help: {
       heading: "Be part of creating opportunities for women to thrive.",
       text: "Your support can help women access education, skills, livelihoods, protection and the resources they need to build more secure and independent lives",
@@ -270,7 +266,7 @@ export const focusDetails = {
     color: "#df6f12",
     soft: "#fff5e8",
     heroImage:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["education"],
     approachIntro:
       "We connect learning to opportunity — helping people build the knowledge, skills and capabilities they need to become self-reliant.",
     approach: [
@@ -311,7 +307,6 @@ export const focusDetails = {
       { value: "6,200+", label: "Placed in Jobs" },
       { value: "240+", label: "Training Partners" },
     ],
-    stories: ["From Classroom to Career", "Skill Training that Changed Lives", "Building Entrepreneurs in Rural India"],
     help: {
       heading: "Help turn potential into opportunity.",
       text: "Support education, skill development, employment and entrepreneurship initiatives that help individuals build capabilities, earn livelihoods and become self-reliant. Partner with PES. Support a programme. Create an opportunity",
@@ -327,7 +322,7 @@ export const focusDetails = {
     color: "#097d78",
     soft: "#edfafa",
     heroImage:
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["health"],
     approachIntro: undefined as string | undefined,
     approach: [
       {
@@ -367,7 +362,6 @@ export const focusDetails = {
       { value: "15,000+", label: "Women & Girls Supported" },
       { value: "95+", label: "Partners" },
     ],
-    stories: ["Health Camps Bringing Care Closer", "Empowering Girls, Empowering Communities", "Building Inclusive Communities"],
     help: {
       heading: "Help build healthier and more inclusive communities.",
       text: "Support initiatives that bring healthcare, protection, rehabilitation and essential services closer to people who need them most. Partner with PES. Support a community. Help make dignity and well-being accessible to all",
@@ -383,7 +377,7 @@ export const focusDetails = {
     color: "#2f8d2d",
     soft: "#eff8ec",
     heroImage:
-      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["climate-change"],
     approachIntro: undefined as string | undefined,
     approach: [
       {
@@ -423,7 +417,6 @@ export const focusDetails = {
       { value: "200+", label: "Waste Solutions" },
       { value: "120,000+", label: "People Sensitized" },
     ],
-    stories: ["Restoring Green Cover", "Clean Energy for Communities", "Waste to Worth"],
     help: {
       heading: "Turn climate concern into local action.",
       text: "Support initiatives that conserve water, restore ecosystems, reduce waste and help communities become more resilient to a changing climate. Partner with PES. Support an environmental initiative. Help build a more climate-conscious community",
@@ -439,7 +432,7 @@ export const focusDetails = {
     color: "#1f6f9d",
     soft: "#edf6fb",
     heroImage:
-      "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
+      focusPhotos["sustainable-development"],
     approachIntro: undefined as string | undefined,
     approach: [
       {
@@ -479,7 +472,6 @@ export const focusDetails = {
       { value: "35,000+", label: "Families Benefited" },
       { value: "70+", label: "Strategic Partners" },
     ],
-    stories: ["Transforming Villages", "Sustainable Livelihoods", "Stronger Communities"],
     help: {
       heading: "Help communities build sustainable futures.",
       text: "Partner with PES to strengthen livelihoods, support local enterprises, develop producer communities and build systems that create lasting economic and social value",
