@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FormEvent } from "react";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 export default function SiteFooter() {
   const submit = (event: FormEvent) => {
@@ -16,8 +17,8 @@ export default function SiteFooter() {
         <div>
           <div className="mb-5">
             <Image
-              src="/images/Logo%202.png"
-              alt="Prakriti Environment Society"
+              src={siteLogo}
+              alt={siteLogoAlt}
               width={200}
               height={80}
               className="h-20 w-auto object-contain"

@@ -12,6 +12,7 @@ export interface IGalleryAlbum extends Document {
   slug: string;
   description?: string;
   category?: string;
+  focus?: string;
   coverImage?: string;
   published: boolean;
   photos: IGalleryPhoto[];
@@ -34,6 +35,7 @@ const GalleryAlbumSchema = new Schema<IGalleryAlbum>(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     description: { type: String },
     category: { type: String },
+    focus: { type: String, index: true },
     coverImage: { type: String },
     published: { type: Boolean, default: false },
     photos: { type: [GalleryPhotoSchema], default: [] },

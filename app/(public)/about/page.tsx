@@ -1,9 +1,13 @@
 import Link from "next/link";
 import PageHero from "@/shared/components/PageHero";
 import SectionHeader from "@/shared/components/SectionHeader";
-import { leaders, values } from "@/shared/siteData";
+import { values } from "@/shared/siteData";
+import { getPublicLeadership } from "@/lib/leadership";
 
-export default function AboutPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AboutPage() {
+  const leaders = await getPublicLeadership();
   return (
     <>
       <PageHero
@@ -94,10 +98,11 @@ export default function AboutPage() {
         <SectionHeader title="Leadership Team" />
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {leaders.map((leader) => (
-            <div key={leader.name} className="text-center">
-              <img src={leader.image} alt="" className="mx-auto h-44 w-44 rounded-2xl object-cover shadow-md" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-stone-950">{leader.name}</h3>
-              <p className="text-sm font-semibold text-stone-500">{leader.role}</p>
+            <div key={leader.title} className="text-center">
+              <img src={leader.image} alt={leader.title} className="mx-auto h-44 w-44 rounded-2xl object-cover shadow-md" />
+              <h3 className="mt-4 font-serif text-xl font-bold text-stone-950">{leader.title}</h3>
+              {leader.role && <p className="text-sm font-semibold text-stone-500">{leader.role}</p>}
+              {leader.description && <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-stone-500">{leader.description}</p>}
             </div>
           ))}
         </div>

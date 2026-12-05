@@ -5,7 +5,9 @@ import FocusCard from "@/shared/components/FocusCard";
 import SectionHeader from "@/shared/components/SectionHeader";
 import StatBand from "@/shared/components/StatBand";
 import NotificationsMarquee from "@/shared/components/NotificationsMarquee";
-import { focusAreas, leaders, values } from "@/shared/siteData";
+import { values } from "@/shared/siteData";
+import { getConfiguredFocusAreas } from "@/lib/focusAreaSettings";
+import { getPublicLeadership } from "@/lib/leadership";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
 import ProjectModel from "@/lib/models/Project";
@@ -15,9 +17,12 @@ import { BLOG_CATEGORIES } from "@/lib/blogCategories";
 import VolunteerStoriesSection, { type VolunteerStoryData } from "@/shared/components/VolunteerStoriesSection";
 
 export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   await connectDB();
+  const focusAreas = await getConfiguredFocusAreas();
+  const leadership = await getPublicLeadership();
 
   const [featuredBlogs, successStories, marqueeItems, homepageProjects, volunteerStoriesRaw] = await Promise.all([
     BlogModel.find({ status: "PUBLISHED", featured: true })
@@ -405,11 +410,12 @@ export default async function HomePage() {
           description="A mission-led team bringing program, finance and community development expertise together."
         />
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {leaders.map((leader) => (
-            <div key={leader.name} className="text-center">
-              <img src={leader.image} alt="" className="mx-auto h-44 w-44 rounded-2xl object-cover shadow-md" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-stone-950">{leader.name}</h3>
-              <p className="text-sm font-semibold text-stone-500">{leader.role}</p>
+          {leadership.map((leader) => (
+            <div key={leader.title} className="text-center">
+              <img src={leader.image} alt={leader.title} className="mx-auto h-44 w-44 rounded-2xl object-cover shadow-md" />
+              <h3 className="mt-4 font-serif text-xl font-bold text-stone-950">{leader.title}</h3>
+              {leader.role && <p className="text-sm font-semibold text-stone-500">{leader.role}</p>}
+              {leader.description && <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-stone-500">{leader.description}</p>}
             </div>
           ))}
         </div>

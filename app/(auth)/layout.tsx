@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,8 +8,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex justify-center pt-10 pb-4">
         <Link href="/">
           <Image
-            src="/images/Logo%202.png"
-            alt="Prakriti Environment Society"
+            src={siteLogo}
+            alt={siteLogoAlt}
             width={200}
             height={80}
             priority

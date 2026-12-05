@@ -13,6 +13,7 @@ const schema = z.object({
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
   description: z.string().optional(),
   category: z.string().optional(),
+  focus: z.string().optional(),
   published: z.boolean(),
 });
 
@@ -20,7 +21,7 @@ type FormData = z.infer<typeof schema>;
 
 const GALLERY_CATEGORIES = ["Events", "Projects", "Team", "Communities", "Nature", "Other"];
 
-interface Props { album?: { _id: string; name: string; slug: string; description?: string; category?: string; coverImage?: string; published: boolean } }
+interface Props { album?: { _id: string; name: string; slug: string; description?: string; category?: string; focus?: string; coverImage?: string; published: boolean } }
 
 export default function AlbumForm({ album }: Props) {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function AlbumForm({ album }: Props) {
 
   const { register, handleSubmit, setValue, watch, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: album?.name || "", slug: album?.slug || "", description: album?.description || "", category: album?.category || "", published: album?.published || false },
+    defaultValues: { name: album?.name || "", slug: album?.slug || "", description: album?.description || "", category: album?.category || "", focus: album?.focus || "", published: album?.published || false },
   });
 
   const name = watch("name");
@@ -61,8 +62,8 @@ export default function AlbumForm({ album }: Props) {
         <div>
           <label className="label">Slug</label>
           <div className="relative">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-stone-400">/gallery/</span>
-            <input {...register("slug")} className="field pl-20" placeholder="environment-drive-2026" />
+            <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 bg-white pr-2 text-sm text-stone-400">/gallery/</span>
+            <input {...register("slug")} className="field" style={{ paddingLeft: "9rem" }} placeholder="environment-drive-2026" />
           </div>
           {errors.slug && <p className="err">{errors.slug.message}</p>}
         </div>
@@ -76,6 +77,18 @@ export default function AlbumForm({ album }: Props) {
             <option value="">Select category</option>
             {GALLERY_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
+        </div>
+        <div>
+          <label className="label">Show on focus area</label>
+          <select {...register("focus")} className="field">
+            <option value="">Not linked to a focus area</option>
+            <option value="womens-empowerment">Women Empowerment</option>
+            <option value="education">Education &amp; Livelihoods</option>
+            <option value="health">Health &amp; Equality</option>
+            <option value="climate-change">Climate Change</option>
+            <option value="sustainable-development">Sustainable Development</option>
+          </select>
+          <p className="mt-1 text-xs text-stone-400">Published albums linked here appear in that focus page&apos;s programme gallery.</p>
         </div>
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" {...register("published")} className="sr-only peer" />

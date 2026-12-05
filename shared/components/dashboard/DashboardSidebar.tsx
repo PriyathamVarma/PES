@@ -11,6 +11,7 @@ import {
   FolderOpen,
   HandCoins,
   Handshake,
+  UserRound,
   Image,
   Video,
   LogOut,
@@ -22,6 +23,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useUser } from "@/hooks/useUser";
 import { type UserRole } from "@/lib/rbac";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 interface NavItem {
   href: string;
@@ -40,9 +42,10 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/donations",     label: "Donations",      icon: HandCoins,     roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/partners",          label: "Partners",       icon: Handshake, roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/volunteer-stories", label: "Vol. Stories",   icon: Video,     roles: ["SUPER_ADMIN", "ADMIN"] },
+  { href: "/dashboard/leadership",      label: "Leadership",       icon: UserRound, roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/dashboard/tasks",         label: "Tasks",          icon: CheckSquare,   roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
   { href: "/dashboard/users",         label: "Users",          icon: Users,         roles: ["SUPER_ADMIN"] },
-  { href: "/dashboard/settings",      label: "Settings",       icon: Settings,      roles: ["SUPER_ADMIN", "ADMIN", "VOLUNTEER"] },
+  { href: "/dashboard/settings",      label: "Settings",       icon: Settings,      roles: ["SUPER_ADMIN", "ADMIN"] },
 ];
 
 interface Props {
@@ -76,8 +79,8 @@ export default function DashboardSidebar({ role, onClose }: Props) {
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <Link href="/">
           <NextImage
-            src="/images/Logo%202.png"
-            alt="Prakriti Environment Society"
+            src={siteLogo}
+            alt={siteLogoAlt}
             width={140}
             height={56}
             className="h-10 w-auto object-contain"

@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/shared/components/PageHero";
-import { focusAreas } from "@/shared/siteData";
+import { getConfiguredFocusAreas } from "@/lib/focusAreaSettings";
 
-export default function FocusPage() {
+export default async function FocusPage() {
+  const focusAreas = await getConfiguredFocusAreas();
   return (
     <>
       <PageHero

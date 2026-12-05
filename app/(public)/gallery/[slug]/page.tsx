@@ -5,25 +5,24 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
+export const dynamic = "force-dynamic";
+
+async function getAlbum(slug: string) {
+  await connectDB();
+  const managedAlbum = await GalleryAlbumModel.findOne({ slug, published: true }).lean();
+  return managedAlbum || websiteAlbums.find(album => album.slug === slug);
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const localAlbum = websiteAlbums.find(album => album.slug === slug);
-  const album = localAlbum || await (async () => {
-    await connectDB();
-    return GalleryAlbumModel.findOne({ slug, published: true }).lean();
-  })();
+  const album = await getAlbum(slug);
   if (!album) return { title: "Album Not Found" };
   return { title: album.name, description: album.description };
 }
 
 export default async function GalleryAlbumPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const localAlbum = websiteAlbums.find(album => album.slug === slug);
-  const album = localAlbum || await (async () => {
-    await connectDB();
-    return GalleryAlbumModel.findOne({ slug, published: true }).lean();
-  })();
+  const album = await getAlbum(slug);
   if (!album) notFound();
 
   const sortedPhotos = [...album.photos].sort((a, b) => a.order - b.order);

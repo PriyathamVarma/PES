@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Twitter, Instagram, Youtube, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 const aboutLinks = [
   { label: "Our Story", href: "/about" },
@@ -69,8 +70,8 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="mb-4">
               <Image
-                src="/images/Logo%202.png"
-                alt="Prakriti Environment Society"
+                src={siteLogo}
+                alt={siteLogoAlt}
                 width={192}
                 height={76}
                 className="h-16 w-auto object-contain"

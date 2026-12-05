@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 const focusLinks = [
   { label: "Women's Empowerment", href: "/focus/womens-empowerment" },
@@ -52,8 +53,8 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
             <Image
-              src="/images/Logo%202.png"
-              alt="Prakriti Environment Society"
+              src={siteLogo}
+              alt={siteLogoAlt}
               width={160}
               height={64}
               priority

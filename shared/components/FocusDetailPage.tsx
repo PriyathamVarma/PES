@@ -6,13 +6,60 @@ import PageHero from "@/shared/components/PageHero";
 import SectionHeader from "@/shared/components/SectionHeader";
 import { connectDB } from "@/lib/mongodb";
 import BlogModel from "@/lib/models/Blog";
+import GalleryAlbumModel from "@/lib/models/GalleryAlbum";
 import { FOCUS_TO_BLOG_CATEGORY, getCategoryColor } from "@/lib/blogCategories";
+import { getConfiguredFocusAreas } from "@/lib/focusAreaSettings";
 
 type FocusSlug = keyof typeof focusDetails;
 
 export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
   const detail = focusDetails[slug];
-  const programmeAlbums = websiteAlbums.filter(album => album.focus === slug);
+  const configuredFocusArea = (await getConfiguredFocusAreas()).find((area) => area.slug === slug);
+  const heroImage = configuredFocusArea?.heroImage ?? detail.heroImage;
+  let programmeAlbums = websiteAlbums.filter(album => album.focus === slug);
+  try {
+    await connectDB();
+    const focusCategory: Record<string, string> = {
+      "womens-empowerment": "Women Empowerment",
+      education: "Education, Employment & Empowerment",
+      health: "Health & Equality",
+      "climate-change": "Combating Climate Change",
+      "sustainable-development": "Sustainable Development",
+    };
+    const localSlugs = programmeAlbums.map((album) => album.slug);
+    const managedAlbums = await GalleryAlbumModel.find({
+      published: true,
+      $or: [
+        { focus: slug },
+        { category: focusCategory[slug] },
+        { slug: { $in: localSlugs } },
+      ],
+    }).sort({ createdAt: -1 }).lean();
+    if (managedAlbums.length > 0) {
+      const managedProgrammeAlbums = managedAlbums.map((album) => ({
+        _id: String(album._id),
+        slug: album.slug,
+        name: album.name,
+        focus: slug,
+        category: album.category ?? "",
+        description: album.description ?? "",
+        coverImage: album.coverImage ?? album.photos[0]?.url ?? "",
+        photos: album.photos.map((photo) => ({
+          _id: String(photo._id),
+          url: photo.url,
+          caption: photo.caption ?? "",
+          order: photo.order,
+        })),
+      }));
+      const managedSlugs = new Set(managedProgrammeAlbums.map((album) => album.slug));
+      programmeAlbums = [
+        ...managedProgrammeAlbums,
+        ...programmeAlbums.filter((album) => !managedSlugs.has(album.slug)),
+      ];
+    }
+  } catch (error) {
+    console.error("Unable to load managed focus albums:", error);
+  }
 
   // Fetch related blog posts for this focus area
   const blogCategory = FOCUS_TO_BLOG_CATEGORY[slug as string];
@@ -52,7 +99,7 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
         title={detail.title}
         eyebrow={detail.eyebrow}
         description={detail.description}
-        image={detail.heroImage}
+        image={heroImage}
         cta={detail.cta}
         color={detail.color}
       />
@@ -233,7 +280,7 @@ export default async function FocusDetailPage({ slug }: { slug: FocusSlug }) {
             </Link>
           </div>
           <img
-            src={detail.heroImage}
+            src={heroImage}
             alt=""
             className="h-72 w-full rounded-2xl object-cover shadow-lg"
           />

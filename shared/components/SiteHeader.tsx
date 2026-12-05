@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, Sprout, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { navLinks } from "@/shared/siteData";
+import { siteLogo, siteLogoAlt } from "@/shared/siteBrand";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -14,15 +16,14 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-emerald-900/10 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-emerald-700 text-white shadow-sm">
-            <Sprout className="h-6 w-6" />
-          </span>
-          <span className="leading-none">
-            <span className="block text-3xl font-black tracking-wide text-emerald-800">PES</span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">
-              Power of Empowerment
-            </span>
-          </span>
+          <Image
+            src={siteLogo}
+            alt={siteLogoAlt}
+            width={88}
+            height={72}
+            priority
+            className="h-16 w-20 object-contain"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

@@ -16,6 +16,8 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
   const [adding, setAdding] = useState(false);
   const [newCaption, setNewCaption] = useState("");
   const [pendingUrl, setPendingUrl] = useState("");
+  const [bulkUploading, setBulkUploading] = useState(false);
+  const [savingCaption, setSavingCaption] = useState<string | null>(null);
 
   async function addPhoto(url: string) {
     setPendingUrl(url);
@@ -40,6 +42,36 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
     finally { setAdding(false); }
   }
 
+  async function uploadAlbumPhotos(event: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (!files.length) return;
+    setBulkUploading(true);
+    try {
+      for (const file of files) {
+        const form = new FormData();
+        form.append("file", file);
+        form.append("folder", "gallery");
+        const upload = await fetch("/api/v1/upload", { method: "POST", body: form });
+        const uploaded = await upload.json();
+        if (!upload.ok) throw new Error(uploaded.error || "Image upload failed");
+        const response = await fetch(`/api/v1/gallery/${initial._id}/photos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: uploaded.url }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Photo could not be added");
+        setPhotos(data.album.photos.map((p: Photo & { _id: object }) => ({ ...p, _id: String(p._id) })));
+      }
+      toast.success(`${files.length} photo${files.length === 1 ? "" : "s"} added to album`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Bulk upload failed");
+    } finally {
+      setBulkUploading(false);
+    }
+  }
+
   async function removePhoto(photoId: string) {
     try {
       const res = await fetch(`/api/v1/gallery/${initial._id}/photos`, {
@@ -52,6 +84,22 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
       setPhotos(data.album.photos.map((p: Photo & { _id: object }) => ({ ...p, _id: String(p._id) })));
       toast.success("Photo removed");
     } catch { toast.error("Failed to remove photo"); }
+  }
+
+  async function saveCaption(photoId: string, caption: string) {
+    setSavingCaption(photoId);
+    try {
+      const res = await fetch(`/api/v1/gallery/${initial._id}/photos`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photoId, caption }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setPhotos(data.album.photos.map((p: Photo & { _id: object }) => ({ ...p, _id: String(p._id) })));
+      toast.success("Photo text saved");
+    } catch { toast.error("Failed to save photo text"); }
+    finally { setSavingCaption(null); }
   }
 
   const canEdit = can(role, "gallery.edit");
@@ -70,13 +118,22 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
       {/* Photo grid */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
         {photos.map((photo) => (
-          <div key={photo._id} className="group relative overflow-hidden rounded-xl bg-stone-100">
-            <img src={photo.url} alt={photo.caption || ""} className="h-36 w-full object-cover" />
-            {photo.caption && (
-              <div className="absolute bottom-0 left-0 right-0 bg-black/50 px-2 py-1 text-xs text-white">
-                {photo.caption}
-              </div>
-            )}
+          <div key={photo._id} className="group relative overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <div className="relative bg-stone-100">
+              <img src={photo.url} alt={photo.caption || ""} className="h-36 w-full object-cover" />
+            </div>
+            {canEdit && <div className="space-y-2 p-2">
+              <input
+                value={photo.caption ?? ""}
+                onChange={(event) => setPhotos((current) => current.map((item) => item._id === photo._id ? { ...item, caption: event.target.value } : item))}
+                placeholder="Add text for this photo"
+                className="w-full rounded-lg border border-stone-200 px-2 py-1.5 text-xs text-stone-700 outline-none focus:border-emerald-500"
+              />
+              <button onClick={() => saveCaption(photo._id, photo.caption ?? "")} disabled={savingCaption === photo._id} className="w-full rounded-lg bg-stone-100 px-2 py-1.5 text-xs font-semibold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50">
+                {savingCaption === photo._id ? "Saving…" : "Save text"}
+              </button>
+            </div>}
+            {!canEdit && photo.caption && <div className="px-2 py-1 text-xs text-stone-500">{photo.caption}</div>}
             {canEdit && (
               <button
                 onClick={() => removePhoto(photo._id)}
@@ -92,7 +149,16 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
       {/* Add photo */}
       {canEdit && (
         <div className="rounded-2xl border border-stone-100 bg-white p-6 shadow-sm space-y-4">
-          <h3 className="font-bold text-stone-800">Add Photo</h3>
+          <div>
+            <h3 className="font-bold text-stone-800">Add photos to this album</h3>
+            <p className="mt-1 text-xs text-stone-500">Select multiple images to upload the complete album to Supabase Storage.</p>
+          </div>
+          <label className="flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 px-4 py-5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">
+            {bulkUploading ? "Uploading photos…" : "Choose multiple photos"}
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple disabled={bulkUploading} onChange={uploadAlbumPhotos} className="hidden" />
+          </label>
+          <div className="border-t border-stone-100 pt-4">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-400">Or add one photo with a caption</p>
           {pendingUrl ? (
             <div className="space-y-3">
               <img src={pendingUrl} alt="" className="h-40 w-full rounded-xl object-cover" />
@@ -113,6 +179,7 @@ export default function AlbumPhotosClient({ album: initial, role }: Props) {
           ) : (
             <ImageUpload onChange={addPhoto} label="Select photo to upload" folder="gallery" />
           )}
+          </div>
         </div>
       )}
     </div>
